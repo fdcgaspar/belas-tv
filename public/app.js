@@ -80,7 +80,7 @@ function rodarAviso() {
 
 async function carregar() {
   try {
-    dados = await (await fetch('/api/dados')).json();
+    dados = await (await fetch('dados.json', { cache: 'no-store' })).json();
     precarregar();
   } catch { /* mantém os últimos dados */ }
 }

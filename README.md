@@ -22,6 +22,12 @@ Abrir `http://<ip-do-pc>:3000` no browser da smart TV (ou num mini-PC/Raspberry 
 
 `sources/api.js` está pronto mas inativo. Para testar: `"fonte": "api"` + chave em `ZEROZERO_API_KEY`. A documentação pública só mostra `/v0/teamInfo/{id}`; os endpoints de jogos/classificação são suposições (configuráveis em `api.endpoints`) e o mapeamento de campos tem de ser validado com a chave real. Plano gratuito: 250 chamadas/mês, 2 equipas.
 
+## Publicar na internet (GitHub Pages, grátis)
+
+O workflow `.github/workflows/publicar.yml` corre a cada 30 min (e a cada push para `main`): executa `scripts/gerar-dados.js`, que cria `public/dados.json`, e publica a pasta `public/` no GitHub Pages. Se um escalão falhar, reaproveita o último valor bom do site já publicado.
+
+Passos únicos: criar o repositório **público** `belas-tv`, fazer push de `main`, e em *Settings → Pages → Source* escolher **GitHub Actions**. O ecrã fica em `https://<conta>.github.io/belas-tv/`.
+
 ## Notas
 
 - Usa scraping de HTML: se o zerozero mudar o layout, ajustar `scraper.js`. Pedidos espaçados 2 s e só a cada 30 min. Vale a pena contactar o zerozero/AF Lisboa a pedir autorização ou feed.
