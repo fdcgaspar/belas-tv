@@ -1,0 +1,88 @@
+const $ = (id) => document.getElementById(id);
+const eBelas = (nome) => /belas/i.test(nome);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+let dados = { escaloes: [], avisos: [], patrocinadores: [], slideSeconds: 15 };
+let idx = Number(new URLSearchParams(location.search).get('slide')) || 0;
+let avisoIdx = 0;
+
+function relogio() {
+  $('relogio').textContent = new Date().toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+}
+
+function linhaJogo(j) {
+  const mid = j.resultado ?? j.hora ?? '';
+  return `<div class="jogo ${eBelas(j.casa) || eBelas(j.fora) ? 'clube' : ''}">
+    <span class="data">${esc(j.data || '')}</span><span class="casa">${esc(j.casa)}</span>
+    <span class="res">${esc(mid)}</span><span>${esc(j.fora)}</span></div>`;
+}
+
+function slideEscalao(e) {
+  const tabela = e.classificacao.length
+    ? `<table><thead><tr><th>#</th><th class="eq">Equipa</th><th>P</th><th>J</th><th>V</th><th>E</th><th>D</th><th>DG</th></tr></thead><tbody>${
+      e.classificacao.map((c) => `<tr class="${eBelas(c.equipa) ? 'clube' : ''}"><td>${c.pos}</td><td class="eq">${esc(c.equipa)}</td><td>${c.pts}</td><td>${c.j}</td><td>${c.v}</td><td>${c.e}</td><td>${c.d}</td><td>${esc(c.dg)}</td></tr>`).join('')
+    }</tbody></table>`
+    : '<p class="vazio">Classificação indisponível</p>';
+  const lista = (l, n) => (l.length ? l.slice(0, n).map(linhaJogo).join('') : '<p class="vazio">Sem jogos</p>');
+  return `<div class="col"><h2>Classificação</h2>${tabela}</div>
+    <div class="col">
+      <section><h2>Últimos resultados</h2>${lista(e.resultados, 5)}</section>
+      <section><h2>Próximos jogos</h2>${lista(e.proximos, 4)}</section>
+    </div>`;
+}
+
+function slidesPatrocinadores() {
+  const por = 15;
+  const out = [];
+  for (let i = 0; i < dados.patrocinadores.length; i += por) {
+    const imgs = dados.patrocinadores.slice(i, i + por)
+      .map((f) => `<div class="card"><img src="img/patrocinadores/${encodeURIComponent(f)}" alt=""></div>`).join('');
+    out.push({ titulo: 'Patrocinadores', classe: 'patrocinadores', html: `<h2>Obrigado aos nossos patrocinadores</h2><div class="grelha">${imgs}</div>` });
+  }
+  return out;
+}
+
+function mostrar() {
+  const slides = [
+    ...dados.escaloes.map((e) => ({ titulo: `${e.nome} · ${e.competicao}`, html: slideEscalao(e) })),
+    ...slidesPatrocinadores(),
+  ];
+  if (!slides.length) {
+    $('titulo').textContent = '';
+    $('slide').innerHTML = '<div class="aviso-simples">A carregar dados…</div>';
+    return;
+  }
+  const s = slides[idx % slides.length];
+  idx++;
+  $('titulo').textContent = s.titulo;
+  const slide = $('slide');
+  slide.className = s.classe || '';
+  slide.style.animation = 'none';
+  slide.offsetHeight;
+  slide.style.animation = '';
+  slide.innerHTML = s.html;
+}
+
+function rodarAviso() {
+  if (!dados.avisos.length) { $('aviso').textContent = ''; return; }
+  $('aviso').textContent = dados.avisos[avisoIdx++ % dados.avisos.length];
+}
+
+async function carregar() {
+  try {
+    dados = await (await fetch('/api/dados')).json();
+  } catch { /* mantém os últimos dados */ }
+}
+
+let timer;
+async function arranque() {
+  await carregar();
+  mostrar();
+  rodarAviso();
+  clearInterval(timer);
+  timer = setInterval(() => { mostrar(); rodarAviso(); }, (dados.slideSeconds || 15) * 1000);
+}
+relogio();
+setInterval(relogio, 10000);
+setInterval(carregar, 5 * 60 * 1000);
+arranque();

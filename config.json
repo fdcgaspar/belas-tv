@@ -1,0 +1,17 @@
+{
+  "clube": "CD Belas",
+  "fonte": "scraper",
+  "refreshMinutes": 30,
+  "slideSeconds": 15,
+  "api": {
+    "key": "",
+    "endpoints": {}
+  },
+  "escaloes": [
+    {
+      "nome": "Seniores",
+      "edicao": "https://www.zerozero.pt/edicao/af-lisboa-3-divisao-serie-3-2026-2027/223114",
+      "zerozeroTeamId": 10219
+    }
+  ]
+}
