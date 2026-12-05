@@ -24,7 +24,7 @@ Abrir `http://<ip-do-pc>:3000` no browser da smart TV (ou num mini-PC/Raspberry 
 
 ## Publicar na internet (GitHub Pages, grátis)
 
-A recolha é feita neste Mac, onde o acesso ao zerozero funciona. O GitHub recebe apenas os ficheiros estáticos na branch `gh-pages`; o workflow publica-os sem consultar o zerozero. Os controlos de desenvolvimento ficam fora da publicação.
+A recolha é feita neste Mac, onde o acesso ao zerozero funciona. O GitHub recebe apenas os ficheiros estáticos na branch `gh-pages`; o workflow publica-os sem consultar o zerozero. Os botões Anterior, Pausar/Retomar e Seguinte estão temporariamente disponíveis também no site publicado. Para os retirar, remover a referência a `controls.js` de `public/index.html`.
 
 Preparação única:
 

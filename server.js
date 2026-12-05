@@ -17,13 +17,6 @@ async function atualizar() {
 }
 
 const app = express();
-if (process.env.NODE_ENV !== 'production') {
-  app.get('/', (_req, res) => {
-    const html = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
-    res.type('html').send(html.replace('</body>', '<script src="/dev-controls.js"></script></body>'));
-  });
-  app.get('/dev-controls.js', (_req, res) => res.sendFile(path.join(ROOT, 'dev', 'controls.js')));
-}
 // mesmo formato do dados.json publicado no GitHub Pages
 app.get('/dados.json', (_req, res) => res.json(montarPayload(estado.escaloes, estado.atualizadoEm)));
 app.use(express.static(path.join(ROOT, 'public')));

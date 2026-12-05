@@ -1,9 +1,9 @@
-// Servido apenas pelo servidor local em modo de desenvolvimento.
+// Controlos temporários do carrossel, incluindo a versão publicada.
 const controlos = document.createElement('nav');
-controlos.setAttribute('aria-label', 'Controlos do carrossel em desenvolvimento');
+controlos.setAttribute('aria-label', 'Controlos do carrossel');
 controlos.style.cssText = 'position:fixed;bottom:12px;right:12px;z-index:1000;display:flex;align-items:center;gap:8px;padding:10px;background:#111;border:1px solid #c9a227;border-radius:8px;color:white;font:14px Arial;cursor:auto';
 const etiqueta = document.createElement('span');
-etiqueta.textContent = 'Desenvolvimento';
+etiqueta.textContent = 'Carrossel';
 controlos.append(etiqueta);
 document.documentElement.style.cursor = 'auto';
 document.body.style.cursor = 'auto';
