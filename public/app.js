@@ -38,7 +38,7 @@ function slidesPatrocinadores() {
   for (let i = 0; i < dados.patrocinadores.length; i += por) {
     const imgs = dados.patrocinadores.slice(i, i + por)
       .map((f) => `<div class="card" style="background-image:url('img/patrocinadores/${encodeURIComponent(f)}')"></div>`).join('');
-    out.push({ titulo: 'Patrocinadores', classe: 'patrocinadores', html: `<h2>Obrigado aos nossos patrocinadores</h2><div class="grelha">${imgs}</div>` });
+    out.push({ titulo: 'Patrocinadores', classe: 'patrocinadores', patrocinadores: true, html: `<h2>Obrigado aos nossos patrocinadores</h2><div class="grelha">${imgs}</div>` });
   }
   return out;
 }
@@ -59,7 +59,7 @@ function mostrar() {
   if (!slides.length) {
     $('titulo').textContent = '';
     $('slide').innerHTML = '<div class="aviso-simples">A carregar dados…</div>';
-    return;
+    return null;
   }
   const s = slides[idx % slides.length];
   idx++;
@@ -70,6 +70,7 @@ function mostrar() {
   slide.offsetHeight;
   slide.style.animation = '';
   slide.innerHTML = s.html;
+  return s;
 }
 
 function rodarAviso() {
@@ -85,12 +86,17 @@ async function carregar() {
 }
 
 let timer;
+function proximo() {
+  const s = mostrar();
+  rodarAviso();
+  const seg = s?.patrocinadores ? (dados.patrocinadoresSeconds || 8) : (dados.slideSeconds || 15);
+  timer = setTimeout(proximo, seg * 1000);
+}
+
 async function arranque() {
   await carregar();
-  mostrar();
-  rodarAviso();
-  clearInterval(timer);
-  timer = setInterval(() => { mostrar(); rodarAviso(); }, (dados.slideSeconds || 15) * 1000);
+  clearTimeout(timer);
+  proximo();
 }
 relogio();
 setInterval(relogio, 10000);

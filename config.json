@@ -3,6 +3,7 @@
   "fonte": "scraper",
   "refreshMinutes": 30,
   "slideSeconds": 15,
+  "patrocinadoresSeconds": 8,
   "api": {
     "key": "",
     "endpoints": {}

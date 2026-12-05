@@ -35,6 +35,7 @@ app.get('/api/dados', (_req, res) => {
   res.json({
     clube: config.clube,
     slideSeconds: config.slideSeconds || 15,
+    patrocinadoresSeconds: config.patrocinadoresSeconds || 8,
     avisos: readJson(path.join(ROOT, 'avisos.json'), { avisos: [] }).avisos,
     patrocinadores: readJson(path.join(ROOT, 'public', 'img', 'patrocinadores', 'index.json'), []),
     ...estado,
