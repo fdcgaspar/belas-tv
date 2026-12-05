@@ -13,6 +13,50 @@
       "nome": "Seniores",
       "edicao": "https://www.zerozero.pt/edicao/af-lisboa-3-divisao-serie-3-2026-2027/223114",
       "zerozeroTeamId": 10219
+    },
+    {
+      "nome": "Juniores · Sub-19",
+      "edicao": "https://www.zerozero.pt/edicao/af-lisboa-juniores-a-2-divisao-serie-2-2026-2027/224787",
+      "zerozeroTeamId": 12700
+    },
+    {
+      "nome": "Juvenis · Sub-17",
+      "edicao": "https://www.zerozero.pt/edicao/af-lisboa-juniores-b-iii-divisao-1-fase-serie-7-2026-2027/224724",
+      "zerozeroTeamId": 12813
+    },
+    {
+      "nome": "Juvenis · Sub-16",
+      "edicao": "https://www.zerozero.pt/edicao/af-lisboa-juniores-b-sub-16-1-fase-serie-2-2026-2027/225383",
+      "zerozeroTeamId": 275321
+    },
+    {
+      "nome": "Iniciados · Sub-15",
+      "edicao": "https://www.zerozero.pt/edicao/af-lisboa-juniores-c-3-divisao-serie-4-2026-27/225391",
+      "zerozeroTeamId": 14139
+    },
+    {
+      "nome": "Iniciados · Sub-14",
+      "edicao": "https://www.zerozero.pt/edicao/af-lisboa-juniores-c1-3-divisao-sub-14-1-fase-serie-6-2026-2027/225101"
+    },
+    {
+      "nome": "Infantis · Sub-13 · Futebol de 9",
+      "edicao": "https://www.zerozero.pt/edicao/af-lisboa-juniores-d-sub13-fut9-2026-2027-2-divisao-serie-1-1-fase/226111",
+      "zerozeroTeamId": 113936
+    },
+    {
+      "nome": "Infantis · Sub-12 · Futebol de 7",
+      "edicao": "https://www.zerozero.pt/edicao/af-lisboa-fut7-juniores-d-s12-1-fase-serie-8-2026-2027/226443",
+      "zerozeroTeamId": 64729
+    },
+    {
+      "nome": "Benjamins · Sub-11",
+      "edicao": "https://www.zerozero.pt/edicao/af-lisboa-juniores-e-sub-11-2026-2027-1-fase-serie-8/226987",
+      "zerozeroTeamId": 17110
+    },
+    {
+      "nome": "Benjamins · Sub-10",
+      "edicao": "https://www.zerozero.pt/competicao/af-lisboa-juniores-e-sub10?fase=251592",
+      "zerozeroTeamId": 36373
     }
   ]
 }

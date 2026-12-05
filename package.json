@@ -4,7 +4,9 @@
   "description": "Ecrã de TV do CD Belas",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "publicar": "node scripts/publicar-local.js",
+    "automatizar": "node scripts/automatizar-mac.js"
   },
   "keywords": [],
   "author": "",

@@ -24,9 +24,27 @@ Abrir `http://<ip-do-pc>:3000` no browser da smart TV (ou num mini-PC/Raspberry 
 
 ## Publicar na internet (GitHub Pages, grátis)
 
-O workflow `.github/workflows/publicar.yml` corre a cada 30 min (e a cada push para `main`): executa `scripts/gerar-dados.js`, que cria `public/dados.json`, e publica a pasta `public/` no GitHub Pages. Se um escalão falhar, reaproveita o último valor bom do site já publicado.
+A recolha é feita neste Mac, onde o acesso ao zerozero funciona. O GitHub recebe apenas os ficheiros estáticos na branch `gh-pages`; o workflow publica-os sem consultar o zerozero. Os controlos de desenvolvimento ficam fora da publicação.
 
-Passos únicos: criar o repositório **público** `belas-tv`, fazer push de `main`, e em *Settings → Pages → Source* escolher **GitHub Actions**. O ecrã fica em `https://<conta>.github.io/belas-tv/`.
+Preparação única:
+
+1. Autenticar o Git para enviar para `https://github.com/fdcgaspar/belas-tv.git`.
+2. Enviar a configuração atualizada de `.github/workflows/publicar.yml` para `main`, para remover a recolha agendada no GitHub.
+3. Em **Settings → Pages → Source**, escolher **GitHub Actions**.
+4. Executar `NODE_OPTIONS=--use-system-ca npm run publicar` para criar/atualizar a branch `gh-pages` e iniciar a publicação.
+5. Depois da primeira publicação bem-sucedida, executar `npm run automatizar` para instalar o agendamento deste utilizador no macOS.
+
+O endereço previsto é `https://fdcgaspar.github.io/belas-tv/`. Se o repositório não existir, deve ser criado como **público** para usar o plano gratuito.
+
+O Mac publica a cada 30 minutos enquanto a sessão estiver iniciada e estiver acordado, e ao carregar o agendamento. Não precisa de ter o VS Code nem o servidor local abertos. Desligado ou suspenso, o site mantém os últimos dados publicados. A atualização não é garantida ao minuto.
+
+- Publicação manual: `NODE_OPTIONS=--use-system-ca npm run publicar`.
+- Registos: `data/publicacao.log` e `data/publicacao-erros.log`.
+- Desativar: `launchctl bootout gui/$(id -u)/pt.cdbelas.tv.publicar`.
+- Remover o ficheiro do agendamento: `rm ~/Library/LaunchAgents/pt.cdbelas.tv.publicar.plist`.
+- Reativar ou atualizar o caminho: `npm run automatizar`.
+
+O script usa os dados locais anteriores se algum escalão falhar. A publicação trabalha numa pasta temporária e não muda a branch ou os ficheiros de trabalho do projeto.
 
 ## Notas
 

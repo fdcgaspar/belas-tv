@@ -61,7 +61,8 @@ function mostrar() {
     $('slide').innerHTML = '<div class="aviso-simples">A carregar dados…</div>';
     return null;
   }
-  const s = slides[idx % slides.length];
+  idx = ((idx % slides.length) + slides.length) % slides.length;
+  const s = slides[idx];
   idx++;
   $('titulo').textContent = s.titulo;
   const slide = $('slide');
@@ -86,11 +87,12 @@ async function carregar() {
 }
 
 let timer;
+let pausado = false;
 function proximo() {
   const s = mostrar();
   rodarAviso();
   const seg = s?.patrocinadores ? (dados.patrocinadoresSeconds || 8) : (dados.slideSeconds || 15);
-  timer = setTimeout(proximo, seg * 1000);
+  if (!pausado) timer = setTimeout(proximo, seg * 1000);
 }
 
 async function arranque() {
