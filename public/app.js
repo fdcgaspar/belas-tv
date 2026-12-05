@@ -24,10 +24,11 @@ function slideEscalao(e) {
     }</tbody></table>`
     : '<p class="vazio">Classificação indisponível</p>';
   const lista = (l, n) => (l.length ? l.slice(0, n).map(linhaJogo).join('') : '<p class="vazio">Sem jogos</p>');
+  const doBelas = (l) => l.filter((j) => eBelas(j.casa) || eBelas(j.fora));
   return `<div class="col"><h2>Classificação</h2>${tabela}</div>
     <div class="col">
-      <section><h2>Últimos resultados</h2>${lista(e.resultados, 5)}</section>
-      <section><h2>Próximos jogos</h2>${lista(e.proximos, 4)}</section>
+      <section><h2>Últimos resultados</h2>${lista(e.resultados, 6)}</section>
+      <section><h2>Próximos jogos do Belas</h2>${lista(doBelas(e.proximos), 5)}</section>
     </div>`;
 }
 
@@ -36,10 +37,18 @@ function slidesPatrocinadores() {
   const out = [];
   for (let i = 0; i < dados.patrocinadores.length; i += por) {
     const imgs = dados.patrocinadores.slice(i, i + por)
-      .map((f) => `<div class="card"><img src="img/patrocinadores/${encodeURIComponent(f)}" alt=""></div>`).join('');
+      .map((f) => `<div class="card" style="background-image:url('img/patrocinadores/${encodeURIComponent(f)}')"></div>`).join('');
     out.push({ titulo: 'Patrocinadores', classe: 'patrocinadores', html: `<h2>Obrigado aos nossos patrocinadores</h2><div class="grelha">${imgs}</div>` });
   }
   return out;
+}
+
+// pré-carrega os logótipos para a TV não mostrar cartões vazios
+let precarregados = false;
+function precarregar() {
+  if (precarregados || !dados.patrocinadores.length) return;
+  precarregados = true;
+  dados.patrocinadores.forEach((f) => { new Image().src = `img/patrocinadores/${encodeURIComponent(f)}`; });
 }
 
 function mostrar() {
@@ -71,6 +80,7 @@ function rodarAviso() {
 async function carregar() {
   try {
     dados = await (await fetch('/api/dados')).json();
+    precarregar();
   } catch { /* mantém os últimos dados */ }
 }
 
