@@ -6,7 +6,8 @@ let dados = {escaloes:[], avisos:[], patrocinadores:[], refreshMinutes:30};
 let slides = [], atual = 0, volta = 0, patrocinadorOffset = 0, faixaIdx = 0, mensagemIdx = 0;
 let timer, repeticao, prazo = 0, restante = 0, carregado = false, falhaRede = false;
 let pausado = movimentoReduzido.matches;
-let metadadosPatrocinadores = {}, metadadosTentados = false;
+let metadadosPatrocinadores = {};
+let conteudosClube = {}, qrcodes = {};
 const nomesPatrocinadores = {
   'cmsintra.jpg':'Câmara Municipal de Sintra', 'jfbelas.jpg':'Junta de Freguesia de Belas',
   '2606730_logomarca_pro_salute__page-0001.jpg':'Pro Salute', 'glfv_final.png':'GLFV',
@@ -28,6 +29,18 @@ function nomePatrocinador(f) {
 function imagemPatrocinador(f) {
   const ficheiro = (metadadosPatrocinadores[f]?.ficheiro || f).split('/').map(encodeURIComponent).join('/');
   return `<img class="imagem-patrocinador" src="img/patrocinadores/${ficheiro}" alt="${esc(nomePatrocinador(f))}">`;
+}
+function ligacaoComQr(link, rotulo) {
+  try {
+    const url=new URL(link);
+    if(url.protocol!=='https:')return '';
+    const imagem=qrcodes[url.href];
+    return `<div class="contacto-qr">${imagem?`<figure class="qr-cartao"><img src="${esc(imagem)}" alt="QR code para ${esc(rotulo)}"><figcaption>Aponta a câmara</figcaption></figure>`:''}<a href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">${esc(rotulo)}</a></div>`;
+  } catch { return ''; }
+}
+function preco(valor) { return Number(valor).toLocaleString('pt-PT',{style:'currency',currency:'EUR'}); }
+function listaPrecos(itens) {
+  return `<ul class="lista-precos" style="--itens:${itens.length}">${itens.map(item=>`<li><div><strong>${esc(item.nome)}</strong>${item.detalhe?`<span>${esc(item.detalhe)}</span>`:''}</div><b>${esc(preco(item.preco))}</b></li>`).join('')}</ul>`;
 }
 // Preserva o ficheiro original e limita a ampliação a 1,25x da resolução nativa.
 function limitarImagens() {
@@ -79,6 +92,7 @@ function cartaoJogo(e,j,proximo) {
   return `<article class="cartao-jogo"><div class="cartao-meta"><strong>${esc(nomeEscalao(e))}</strong><time>${esc(j.data || (proximo?'Data por confirmar':'Data indisponível'))}</time></div><div class="confronto"><strong>${esc(j.casa)}</strong><b>${esc(proximo?(j.hora||'vs'):j.resultado)}</b><strong>${esc(j.fora)}</strong></div><div class="cartao-base"><span>${esc(competicaoCurta(e))}</span>${estado?`<b class="estado estado-${estado}" aria-label="${{V:'Vitória',E:'Empate',D:'Derrota'}[estado]}">${estado}</b>`:''}</div></article>`;
 }
 function slidesJogos(proximos=false) {
+  if(proximos)return [agendaLista()];
   const existentes=[], pendentes=[];
   dados.escaloes.forEach(e=>{
     const jogos=jogosBelas(e,proximos), j=proximos?jogos[0]:jogos.at(-1);
@@ -91,9 +105,15 @@ function slidesJogos(proximos=false) {
     html:`<div class="grelha-jogos">${existentes.slice(i*6,(i+1)*6).join('') || '<p class="vazio">Nenhum jogo disponível nos dados recolhidos.</p>'}</div>${pendentes.length?`<aside class="dados-pendentes"><strong>${proximos?'Agenda ainda indisponível':'Resultado ainda indisponível'}</strong><span>${esc(pendentes.join(' · '))}</span></aside>`:''}`,
   }));
 }
+function agendaLista() {
+  const jogos=dados.escaloes.map(e=>({e,j:jogosBelas(e,true)[0]}));
+  jogos.sort((a,b)=>(a.j&&dataJogo(a.j,true)?.getTime()||Infinity)-(b.j&&dataJogo(b.j,true)?.getTime()||Infinity));
+  return {id:'agenda-0',grupo:'Agenda',titulo:'Próximos jogos',subtitulo:'Um jogo por escalão · Casa e fora',classe:'agenda',duracao:20,
+    html:`<div class="cartao-agenda"><div class="agenda-cabecalho"><span>Data e hora</span><span>Escalão</span><span>Jogo</span><span>Local</span></div><ol class="agenda-lista" style="--jogos:${jogos.length}">${jogos.map(({e,j})=>`<li class="agenda-linha"><time>${j?`${esc(j.data||'Data por confirmar')}${j.hora?` · ${esc(j.hora)}`:''}`:'—'}</time><strong class="agenda-escalao">${esc(nomeEscalao(e))}</strong><span class="agenda-confronto">${j?`<strong>${esc(j.casa)}</strong><span class="vs">vs</span><strong>${esc(j.fora)}</strong>`:'Agenda ainda indisponível'}</span><span class="local-jogo ${j&&eBelas(j.casa)?'em-casa':''}">${j?(eBelas(j.casa)?'Casa':'Fora'):'Por confirmar'}</span></li>`).join('')}</ol></div>`};
+}
 function classificacao(e) {
-  if (!e.classificacao.length) return '<div class="vazio">Classificação ainda indisponível nos dados recolhidos.</div>';
-  return `<table><caption class="sr-only">Classificação de ${esc(nomeEscalao(e))}</caption><thead><tr><th scope="col">#</th><th scope="col" class="eq">Equipa</th><th scope="col">J</th><th scope="col">V</th><th scope="col">E</th><th scope="col">D</th><th scope="col">DG</th><th scope="col">PTS</th></tr></thead><tbody>${e.classificacao.map(c=>`<tr class="${eBelas(c.equipa)?'clube':''}"><td>${c.pos}</td><th scope="row" class="eq">${eBelas(c.equipa)?'<img class="mini-emblema" src="img/logo.png" alt="">':''}${esc(c.equipa)}</th><td>${c.j}</td><td>${c.v}</td><td>${c.e}</td><td>${c.d}</td><td>${esc(c.dg)}</td><td class="pontos">${c.pts}</td></tr>`).join('')}</tbody></table>`;
+  if (!e.classificacao.length) return '<div class="cartao-classificacao"><div class="vazio">Classificação ainda indisponível nos dados recolhidos.</div></div>';
+  return `<div class="cartao-classificacao"><table><caption class="sr-only">Classificação de ${esc(nomeEscalao(e))}</caption><thead><tr><th scope="col">#</th><th scope="col" class="eq">Equipa</th><th scope="col">J</th><th scope="col">V</th><th scope="col">E</th><th scope="col">D</th><th scope="col">DG</th><th scope="col">PTS</th></tr></thead><tbody>${e.classificacao.map(c=>`<tr class="${eBelas(c.equipa)?'clube':''}"><td>${c.pos}</td><th scope="row" class="eq">${eBelas(c.equipa)?'<img class="mini-emblema" src="img/logo.png" alt="">':''}${esc(c.equipa)}</th><td>${c.j}</td><td>${c.v}</td><td>${c.e}</td><td>${c.d}</td><td>${esc(c.dg)}</td><td class="pontos">${c.pts}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function destaquePatrocinador(f,slot) {
   let contacto = '';
@@ -101,11 +121,36 @@ function destaquePatrocinador(f,slot) {
     const url = new URL(metadadosPatrocinadores[f]?.link);
     if(url.protocol==='https:') {
       const rotulo=url.hostname.includes('facebook.com')?'Facebook · '+nomePatrocinador(f):url.hostname.includes('instagram.com')?'Instagram · '+url.pathname.replaceAll('/',''):url.hostname.replace(/^www\./,'');
-      contacto=`<a href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">${esc(rotulo)}</a>`;
+      contacto=ligacaoComQr(url.href,rotulo);
     }
   } catch {}
   return {id:`patrocinador-${slot}`,grupo:'Patrocinadores',titulo:nomePatrocinador(f),subtitulo:'Patrocinador do CD Belas',classe:'patrocinador',duracao:8,
-    html:`<div class="imagem-destaque">${imagemPatrocinador(f)}</div><div class="painel-destaque"><small>Obrigado pelo apoio</small><h2>${esc(nomePatrocinador(f))}</h2><p>Patrocinador do Clube Desportivo de Belas</p>${contacto}</div>`};
+    html:`<div class="imagem-destaque">${imagemPatrocinador(f)}</div><div class="painel-destaque"><small>Obrigado pelo apoio</small><h2>${esc(nomePatrocinador(f))}</h2>${contacto||'<p>Patrocinador do Clube Desportivo de Belas</p>'}</div>`};
+}
+function slidesClube() {
+  const out=[],c=conteudosClube;
+  const imagem=(p,classe='imagem-apoio')=>p.imagem?`<div class="${classe}"><img src="${esc(p.imagem)}" alt="${esc(p.imagemAlt||p.titulo)}"></div>`:'';
+  const adicionar=(key,p,slide)=>{
+    if(p.visivel===false)return;
+    if(p.modoImagem==='cartaz'&&p.imagem) {
+      slide.classe='clube-cartaz'+(p.link?'':' sem-link');
+      slide.html=`${imagem(p,'imagem-cartaz')}${p.link?`<div class="painel-destaque"><small>${esc(p.titulo)}</small>${ligacaoComQr(p.link,p.linkRotulo||'Mais informações')}</div>`:''}`;
+    }
+    out.push({...slide,id:`clube-${key}`,grupo:'Clube',titulo:p.titulo,subtitulo:p.subtitulo,duracao:p.duracao||slide.duracao});
+  };
+  if(c.bar)adicionar('bar',c.bar,{classe:'clube-bar'+(!c.bar.imagem&&!c.bar.link?' sem-imagem':''),duracao:15,
+    html:`<div class="cartao-servico"><h2>${esc(c.bar.chamada??'Sabores do nosso clube')}</h2>${listaPrecos(c.bar.itens)}<p class="nota-servico">${esc(c.bar.rodape??'Venha desfrutar!')}</p></div>${c.bar.imagem||c.bar.link?`<div class="foto-bar ${c.bar.link?'com-contacto':''}">${c.bar.imagem?`<img src="${esc(c.bar.imagem)}" alt="${esc(c.bar.imagemAlt||'Imagem do bar do clube')}">`:''}${ligacaoComQr(c.bar.link,c.bar.linkRotulo||'Informações do bar')}</div>`:''}`});
+  if(c.inscricoes)adicionar('inscricoes',c.inscricoes,{classe:'clube-inscricoes',duracao:18,
+    html:`<div class="cartao-servico"><h2>${esc(c.inscricoes.chamada)}</h2><p class="faixa-campanha">${esc(c.inscricoes.campanha)}</p><table class="inscricoes-tabela"><thead><tr><th scope="col">Escalão</th><th scope="col">Ano de nascimento</th></tr></thead><tbody>${c.inscricoes.grupos.map(g=>`<tr><th scope="row">${esc(g.escalao)}</th><td>${esc(g.nascimento)}</td></tr>`).join('')}</tbody></table><p class="condicoes-campanha">${esc(c.inscricoes.condicoes)}</p></div><div class="painel-destaque ${c.inscricoes.imagem?'com-imagem':''}"><small>CD Belas · Formação</small>${c.inscricoes.imagem?imagem(c.inscricoes):`<h2>${esc(c.inscricoes.chamadaLateral??'Formar hoje as estrelas de amanhã')}</h2><p>${esc(c.inscricoes.textoLateral??'Inscrições na secretaria')}</p>`}${ligacaoComQr(c.inscricoes.link,c.inscricoes.linkRotulo||'Informações e contactos')}<p class="telefone-clube">${esc(c.inscricoes.contacto)}</p></div>`});
+  if(c.treinos) {
+    const hoje=new Date().getDay();
+    const diaAtual=d=>{const n=/^[2-6]/.exec(d);return n?Number(n[0])-1:/s[áa]b/i.test(d)?6:/dom/i.test(d)?0:-1;};
+    adicionar('treinos',c.treinos,{classe:'clube-treinos',duracao:20,
+      html:`<div class="cartao-servico"><table class="tabela-treinos"><caption class="sr-only">${esc(c.treinos.titulo)} · ${esc(c.treinos.subtitulo)}</caption><thead><tr><th scope="col">Escalão</th>${c.treinos.dias.map(d=>`<th scope="col" class="${hoje===diaAtual(d)?'dia-atual':''}">${esc(d)}${hoje===diaAtual(d)?'<small>Hoje</small>':''}</th>`).join('')}</tr></thead><tbody>${c.treinos.grupos.map(g=>`<tr><th scope="row">${esc(g.escalao)}${g.detalhe?`<small>${esc(g.detalhe)}</small>`:''}</th>${g.horarios.map((h,i)=>`<td class="${hoje===diaAtual(c.treinos.dias[i])?'dia-atual':''}">${h?esc(h):'<span aria-label="Sem treino indicado">—</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="condicoes-campanha">${esc(c.treinos.nota)}</p></div><div class="painel-destaque ${c.treinos.imagem?'com-imagem':''}"><small>Horários do clube</small>${c.treinos.imagem?imagem(c.treinos):`<h2>${esc(c.treinos.chamadaLateral??'Horários de formação')}</h2><p>${esc(c.treinos.textoLateral??'Treinos no campo de jogos do clube.')}</p>`}${ligacaoComQr(c.treinos.link,c.treinos.linkRotulo||'Consultar manual · 2026/2027')}</div>`});
+  }
+  if(c.loja)adicionar('loja',c.loja,{classe:'clube-loja',duracao:18,
+    html:`<div class="cartao-servico"><h2>${esc(c.loja.chamada??'Veste as cores do Belas!')}</h2>${listaPrecos(c.loja.itens)}</div><div class="painel-loja ${!c.loja.imagem?'sem-imagem':''}">${imagem(c.loja,'imagem-loja')}<div class="convite-loja"><h2>${esc(c.loja.chamadaLink??'Compra online')}</h2>${ligacaoComQr(c.loja.link,c.loja.linkRotulo||'Loja oficial · UIN Sports')}</div></div>`});
+  return out;
 }
 function construirSlides() {
   const desporto = dados.escaloes.length ? slidesJogos() : [];
@@ -114,7 +159,12 @@ function construirSlides() {
   if (casa) desporto.push({id:'casa',grupo:'Agenda',titulo:'Próximo jogo em casa',subtitulo:'Seniores',classe:'proximo-casa',duracao:15,
     html:`<div class="emblema-destaque"><img src="img/logo.png" alt="CD Belas"></div><div class="painel-destaque"><small>Vamos apoiar o Belas</small><h2>${esc(casa.casa)} <span>vs</span> ${esc(casa.fora)}</h2><p class="data-destaque">${esc(casa.data)} · ${esc(casa.hora || 'Horário por confirmar')}</p><p>${esc(competicaoCurta(seniores))}</p></div>`});
   if(dados.escaloes.length) desporto.push(...slidesJogos(true));
-  dados.escaloes.forEach((e,i)=>desporto.push({id:`classificacao-${i}`,grupo:'Classificações',titulo:`Classificação · ${nomeEscalao(e)}`,subtitulo:competicaoCurta(e),classe:'classificacao',duracao:12,escalao:e,html:classificacao(e)}));
+  const clube=slidesClube();let proximoClube=0;
+  dados.escaloes.forEach((e,i)=>{
+    desporto.push({id:`classificacao-${i}`,grupo:'Classificações',titulo:`Classificação · ${nomeEscalao(e)}`,subtitulo:competicaoCurta(e),classe:'classificacao',duracao:12,escalao:e,html:classificacao(e)});
+    if((i+1)%3===0 && clube[proximoClube])desporto.push(clube[proximoClube++]);
+  });
+  desporto.push(...clube.slice(proximoClube));
   const resultado=[];let slot=0;
   const inserir=()=>{
     if (!dados.patrocinadores.length) return;
@@ -162,7 +212,7 @@ function mostrar() {
   $('titulo').textContent=s.titulo;
   $('competicao').textContent=s.subtitulo || '';
   const grupo=slides.filter(x=>x.grupo===s.grupo);
-  $('indicadores').textContent=`${s.grupo} · ${grupo.indexOf(s)+1}/${grupo.length}`;
+  $('indicadores').textContent=s.id==='agenda-0'?'Agenda completa':`${s.grupo} · ${grupo.indexOf(s)+1}/${grupo.length}`;
   $('slide').className=s.classe;
   $('slide').innerHTML=s.html;
   $('slide').setAttribute('aria-label',s.titulo);
@@ -208,15 +258,36 @@ function semDados() {
   $('slide').innerHTML='<div class="vazio"><h2>Não foi possível carregar os dados</h2><p>Vamos tentar novamente dentro de 30 segundos.</p><button id="tentar-novamente" type="button">Tentar novamente</button></div>';
   $('tentar-novamente').addEventListener('click',()=>carregar());
 }
+async function carregarConteudosClube() {
+  const ficheiros=await Promise.allSettled(['patrocinadores.json','conteudos.json','qrcodes.json'].map(async nome=>{
+    const res=await fetchComTimeout(nome,5000,{cache:'no-store'});if(!res.ok)throw new Error(nome);return res.json();
+  }));
+  if(ficheiros[0].status==='fulfilled')metadadosPatrocinadores=ficheiros[0].value;
+  if(ficheiros[1].status==='fulfilled')conteudosClube=ficheiros[1].value;
+  if(ficheiros[2].status==='fulfilled')qrcodes=ficheiros[2].value;
+}
+const emPrevisualizacao=new URLSearchParams(location.search).has('previsualizar');
+let previewPendente=null;
+function aplicarPreview(payload) {
+  if(!carregado){previewPendente=payload;return;}
+  definirPausa(true);conteudosClube=payload.conteudos;qrcodes=payload.qrcodes;
+  slides=construirSlides();atual=Math.max(0,slides.findIndex(s=>s.id===`clube-${payload.secao}`));mostrar();
+}
+window.addEventListener('message',e=>{
+  if(emPrevisualizacao&&e.origin===location.origin&&e.source===window.parent&&e.data?.tipo==='belas-previsualizar')aplicarPreview(e.data);
+});
+async function atualizarConteudosLocais() {
+  if(emPrevisualizacao)return;
+  const id=slides[atual]?.id;await carregarConteudosClube();slides=construirSlides();
+  atual=Math.max(0,slides.findIndex(s=>s.id===id));mostrar();agendar();
+}
+if(!emPrevisualizacao) {
+  if('BroadcastChannel'in window){const canal=new BroadcastChannel('belas-tv-conteudos');canal.onmessage=()=>atualizarConteudosLocais();}
+  window.addEventListener('storage',e=>{if(e.key==='belas-tv-conteudos-atualizados'&& !('BroadcastChannel'in window))atualizarConteudosLocais();});
+}
 async function carregar() {
   clearTimeout(repeticao);
-  if(!metadadosTentados) {
-    metadadosTentados=true;
-    try {
-      const res=await fetchComTimeout('patrocinadores.json',5000);
-      if(res.ok)metadadosPatrocinadores=await res.json();
-    }catch{ /* os nomes e imagens anteriores continuam disponíveis */ }
-  }
+  await carregarConteudosClube();
   try {
     const res=await fetchComTimeout('dados.json',15000,{cache:'no-store'});
     if(!res.ok)throw new Error('Dados indisponíveis');
@@ -241,10 +312,12 @@ async function carregar() {
     atual=Math.max(0,slides.findIndex(s=>s.id===id));notificar();
   }
   atualizarEstadoDados();
-  repeticao=setTimeout(carregar,falhaRede||!dados.escaloes.length?30000:5*60000);
+  if(previewPendente){const p=previewPendente;previewPendente=null;aplicarPreview(p);}
+  if(!emPrevisualizacao)repeticao=setTimeout(carregar,falhaRede||!dados.escaloes.length?30000:5*60000);
 }
 const ajustarMovimento=e=>{if(e.matches)definirPausa(true);};
 if(movimentoReduzido.addEventListener)movimentoReduzido.addEventListener('change',ajustarMovimento);
 else movimentoReduzido.addListener(ajustarMovimento);
+if(emPrevisualizacao)pausado=true;
 document.body.classList.toggle('pausado',pausado);
 carregar();

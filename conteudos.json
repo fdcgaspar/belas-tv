@@ -1,0 +1,169 @@
+{
+  "bar": {
+    "titulo": "Bar do clube",
+    "subtitulo": "Menus sem bebida",
+    "fonte": "WhatsApp Video 2026-12-05 at 23.35.12.mp4 · 00:55",
+    "imagem": "img/clube/bar-lanches.jpg",
+    "itens": [
+      {
+        "nome": "Bifana no pão",
+        "preco": 3.5,
+        "detalhe": "Com ovo +1 €"
+      },
+      {
+        "nome": "Prego no pão",
+        "preco": 4.5,
+        "detalhe": "Com ovo +1 €"
+      },
+      {
+        "nome": "Hambúrguer simples",
+        "preco": 3.5
+      },
+      {
+        "nome": "Hambúrguer",
+        "preco": 6,
+        "detalhe": "Queijo, bacon e ovo"
+      },
+      {
+        "nome": "Couratos no pão",
+        "preco": 3
+      }
+    ]
+  },
+  "inscricoes": {
+    "titulo": "Inscrições abertas",
+    "subtitulo": "Petizes a Infantis B",
+    "fonte": "WhatsApp Video 2026-12-05 at 23.35.12.mp4 · 00:50",
+    "chamada": "Junta-te a nós!",
+    "campanha": "Traz um amigo e tem uma mensalidade grátis!",
+    "condicoes": "Limitado a uma mensalidade por atleta. Inscrições na secretaria do clube.",
+    "link": "https://cdbelas.emjogo.pt/pt/contactos",
+    "contacto": "211 379 747",
+    "grupos": [
+      {
+        "escalao": "Petizes",
+        "nascimento": "2020"
+      },
+      {
+        "escalao": "Traquinas",
+        "nascimento": "2018/2019"
+      },
+      {
+        "escalao": "Benjamins B",
+        "nascimento": "2017"
+      },
+      {
+        "escalao": "Benjamins A",
+        "nascimento": "2016"
+      },
+      {
+        "escalao": "Infantis B",
+        "nascimento": "2015"
+      }
+    ]
+  },
+  "treinos": {
+    "titulo": "Mapa de treinos",
+    "subtitulo": "Quadro geral · Época 2026/2027",
+    "fonte": "https://sportizzy.s3.amazonaws.com/cdbelas/media/pdf/manual_acolhimento_boas_praticas_cdbelas_2026_2027.pdf · página 9",
+    "link": "https://sportizzy.s3.amazonaws.com/cdbelas/media/pdf/manual_acolhimento_boas_praticas_cdbelas_2026_2027.pdf",
+    "dias": [
+      "2.ª feira",
+      "3.ª feira",
+      "4.ª feira",
+      "5.ª feira",
+      "6.ª feira"
+    ],
+    "nota": "O quadro em vigor é afixado na secretaria e atualizado nos canais oficiais do clube.",
+    "grupos": [
+      {
+        "escalao": "Futebol lúdico",
+        "detalhe": "Escalões de base",
+        "horarios": [
+          "18h30–19h30",
+          "18h30–19h30",
+          "18h30–19h30",
+          "18h30–19h30",
+          ""
+        ]
+      },
+      {
+        "escalao": "Infantis",
+        "horarios": [
+          "18h30–19h30",
+          "18h30–19h30",
+          "",
+          "18h30–19h30",
+          ""
+        ]
+      },
+      {
+        "escalao": "Iniciados",
+        "horarios": [
+          "19h30–21h00",
+          "",
+          "19h30–21h00",
+          "",
+          "19h30–21h00"
+        ]
+      },
+      {
+        "escalao": "Juvenis",
+        "horarios": [
+          "",
+          "19h30–21h00",
+          "",
+          "19h30–21h00",
+          "19h30–21h00"
+        ]
+      },
+      {
+        "escalao": "Juniores",
+        "horarios": [
+          "21h00–22h30",
+          "21h00–22h30",
+          "",
+          "21h00–22h30",
+          ""
+        ]
+      }
+    ]
+  },
+  "loja": {
+    "titulo": "Loja oficial do CD Belas",
+    "subtitulo": "Treino e passeio · 2026/2027",
+    "fonte": "https://cdbelas.emjogo.pt/pt/loja/flyer-precos-loja-online-20262027/",
+    "imagem": "img/clube/loja-treino.png",
+    "link": "https://www.uin-sports.pt/lojaonline/clubes/ps-clube-desp-belas",
+    "itens": [
+      {
+        "nome": "Polo atletas",
+        "preco": 22
+      },
+      {
+        "nome": "Bermuda oficial",
+        "preco": 19
+      },
+      {
+        "nome": "Casaco fato de treino",
+        "preco": 30
+      },
+      {
+        "nome": "Calça fato de treino",
+        "preco": 25
+      },
+      {
+        "nome": "Sweat algodão cinza/preto",
+        "preco": 43
+      },
+      {
+        "nome": "Hoodie preto/rosa",
+        "preco": 30
+      },
+      {
+        "nome": "Impermeável",
+        "preco": 50
+      }
+    ]
+  }
+}

@@ -40,8 +40,10 @@ h1 { margin:0; font-size:clamp(26px,2.2vw,44px); line-height:1.13; text-transfor
 .dados-pendentes { display:flex; align-items:baseline; gap:1.5vw; padding:1vh 1.2vw; background:#202020; border-left:4px solid var(--amarelo); font-size:clamp(17px,1.15vw,23px); line-height:1.3; }
 .dados-pendentes strong { flex-shrink:0; color:#fff; }
 .dados-pendentes span { color:#ddd; }
+.cartao-classificacao { height:100%; min-height:0; background:#fafaf7; border-radius:.6vw; padding:1vh 1.2vw; overflow:hidden; }
+.cartao-classificacao .vazio { color:#555; }
 .classificacao table { width:100%; height:100%; border-collapse:collapse; table-layout:fixed; font-size:min(2vw,2.7vh); color:#111; }
-.classificacao thead { height:3.7vh; color:#ddd; font-size:clamp(17px,1.1vw,22px); }
+.classificacao thead { height:3.7vh; color:#474743; font-size:clamp(17px,1.1vw,22px); }
 .classificacao thead th { font-weight:600; }
 .classificacao td,.classificacao tbody th { padding:.1vh .7vw; line-height:1.05; border-bottom:1px solid #deded7; font-weight:600; }
 .classificacao th:first-child { width:7%; }.classificacao thead .eq { width:47%; }
@@ -87,3 +89,83 @@ button:focus-visible,select:focus-visible,a:focus-visible { outline:3px solid #f
   .dados-pendentes { flex-direction:column; gap:.4vh; }
   .controlos { gap:6px; padding:6px; }.controlos label { display:none; }
 }
+/* Classificações: letra ligeiramente menor, mantendo o card. */
+.classificacao table { font-size:min(1.8vw,2.4vh); }
+.classificacao thead { font-size:clamp(16px,1vw,20px); }
+/* Agenda completa num único card. */
+.cartao-agenda { height:100%; min-height:0; display:flex; flex-direction:column; background:#fafaf7; color:#111; border-radius:.6vw; padding:1vh 1.2vw; }
+.agenda-cabecalho,.agenda-linha { display:grid; grid-template-columns:15% 19% minmax(0,1fr) 5.5em; gap:1.2vw; align-items:center; }
+.agenda-cabecalho { padding:.6vh .7vw 1vh; color:#555; font-size:clamp(16px,1.1vw,22px); font-weight:700; border-bottom:2px solid #d5d5cc; }
+.agenda-cabecalho span:last-child { text-align:center; }
+.agenda-lista { flex:1; min-height:0; display:grid; grid-template-rows:repeat(var(--jogos),minmax(0,1fr)); margin:0; padding:0; list-style:none; }
+.agenda-linha { padding:.4vh .7vw; font-size:clamp(18px,1.3vw,26px); line-height:1.15; border-bottom:1px solid #deded7; }
+.agenda-linha:nth-child(even) { background:#eaece6; }.agenda-linha:last-child { border-bottom:0; }
+.agenda-linha time { font-variant-numeric:tabular-nums; }
+.agenda-escalao { color:#45453e; font-weight:600; }
+.agenda-confronto { display:flex; align-items:center; gap:.6vw; flex-wrap:wrap; }
+.agenda-confronto strong { overflow-wrap:break-word; }.agenda-confronto .vs { color:#666; font-size:.8em; }
+.local-jogo { padding:.5vh .4vw; text-align:center; border:1px solid #b5b5ab; border-radius:4px; font-size:.85em; font-weight:700; }
+.local-jogo.em-casa { background:var(--amarelo); border-color:var(--amarelo); }
+/* QR codes locais com margem branca e destino legível. */
+.contacto-qr { display:flex; align-items:center; gap:1.5vw; min-width:0; }
+.qr-cartao { margin:0; padding:.4vw; border-radius:8px; background:#fff; color:#111; flex-shrink:0; text-align:center; }
+.qr-cartao img { display:block; width:clamp(144px,11vw,216px); height:clamp(144px,11vw,216px); }
+.qr-cartao figcaption { font-size:clamp(14px,.9vw,18px); padding:0 .4vw .5vh; line-height:1.2; }
+.contacto-qr a { min-width:0; flex:1; }
+/* Conteúdos do clube, editáveis em conteudos.json. */
+.clube-bar,.clube-inscricoes,.clube-treinos,.clube-loja { display:grid; gap:2vw; min-height:0; }
+.clube-bar { grid-template-columns:1.5fr .8fr; }
+.clube-inscricoes { grid-template-columns:1.2fr 1fr; }
+.clube-treinos { grid-template-columns:minmax(0,1fr) clamp(260px,21vw,420px); }
+.clube-loja { grid-template-columns:1.15fr 1fr; }
+.cartao-servico { min-height:0; padding:2vh 1.8vw; border-radius:.6vw; background:#fafaf7; color:#111; display:flex; flex-direction:column; gap:1.2vh; }
+.cartao-servico h2 { margin:0; font-size:clamp(28px,2.2vw,44px); line-height:1.1; }
+.lista-precos { flex:1; min-height:0; display:grid; grid-template-rows:repeat(var(--itens),minmax(0,1fr)); margin:0; padding:0; list-style:none; }
+.lista-precos li { display:flex; justify-content:space-between; align-items:center; gap:1.4vw; border-bottom:1px solid #ddd; }
+.lista-precos li:last-child { border:0; }.lista-precos li>div { min-width:0; }
+.lista-precos strong { display:block; font-size:clamp(23px,1.65vw,34px); line-height:1.1; }
+.lista-precos span { display:block; font-size:clamp(18px,1.15vw,24px); color:#555; margin-top:.4vh; }
+.lista-precos b { flex-shrink:0; background:var(--amarelo); padding:.6vh .8vw; border-radius:6px; font-size:clamp(24px,1.8vw,36px); font-variant-numeric:tabular-nums; }
+.nota-servico { align-self:flex-start; margin:0; padding:.6vh .8vw; background:var(--amarelo); color:#111; font-size:clamp(22px,1.5vw,30px); font-weight:700; }
+.foto-bar { min-height:0; background:#080808; border-radius:.6vw; display:flex; align-items:center; justify-content:center; padding:1vh 1vw; }
+.foto-bar img { width:100%; max-width:440px; height:100%; object-fit:contain; }
+.faixa-campanha { margin:0; padding:1vh .8vw; background:var(--amarelo); font-size:clamp(23px,1.65vw,34px); font-weight:800; line-height:1.1; }
+.inscricoes-tabela { flex:1; min-height:0; width:100%; border-collapse:collapse; text-align:left; font-size:clamp(22px,1.6vw,32px); }
+.inscricoes-tabela thead { color:#555; font-size:clamp(17px,1.1vw,22px); height:4vh; }
+.inscricoes-tabela td,.inscricoes-tabela tbody th { border-bottom:1px solid #ddd; padding:.4vh .5vw; }
+.inscricoes-tabela td { font-variant-numeric:tabular-nums; }.inscricoes-tabela tbody th { font-weight:700; }
+.condicoes-campanha { margin:0; color:#555; font-size:clamp(17px,1.15vw,23px); line-height:1.25; }
+.clube-inscricoes .painel-destaque { gap:1.3vh; padding:2vh 1.8vw; }
+.clube-inscricoes .painel-destaque h2 { font-size:clamp(30px,2.3vw,48px); }
+.telefone-clube { font-variant-numeric:tabular-nums; }
+.tabela-treinos { width:100%; flex:1; min-height:0; border-collapse:collapse; table-layout:fixed; font-size:clamp(17px,1.15vw,24px); line-height:1.2; }
+.tabela-treinos thead { background:var(--amarelo); height:5vh; }
+.tabela-treinos th,.tabela-treinos td { padding:.6vh .5vw; text-align:center; border-bottom:1px solid #dadad2; }
+.tabela-treinos th:first-child { width:22%; text-align:left; }.tabela-treinos tbody th { font-weight:700; }
+.tabela-treinos small { display:block; font-size:.8em; font-weight:400; margin-top:.3vh; }
+.tabela-treinos tbody tr:nth-child(even) { background:#eaece6; }
+.tabela-treinos .dia-atual { background:#ffdb1640; }.tabela-treinos thead .dia-atual { background:#141414; color:var(--amarelo); }
+.clube-treinos .painel-destaque { padding:1.5vh 1.2vw; gap:1vh; }
+.clube-treinos .painel-destaque h2 { font-size:clamp(28px,2vw,40px); }
+.clube-treinos .painel-destaque p { font-size:clamp(20px,1.3vw,27px); }
+.clube-treinos .contacto-qr { flex-direction:column; text-align:center; gap:1vh; }
+.clube-treinos .contacto-qr a { flex:none; font-size:clamp(20px,1.3vw,27px); }
+.painel-loja { display:grid; grid-template-rows:minmax(0,1fr) auto; gap:1.5vh; min-height:0; }
+.imagem-loja { background:#fff; border-radius:.6vw; padding:1.2vh 1vw; min-height:0; }
+.imagem-loja img { display:block; width:100%; height:100%; object-fit:contain; }
+.convite-loja { display:flex; align-items:center; gap:1.5vw; background:#080808eb; padding:1.2vh 1vw; border-radius:.6vw; }
+.convite-loja h2 { flex:1; margin:0; font-size:clamp(28px,2vw,42px); line-height:1.1; }
+.convite-loja .contacto-qr { flex:2; gap:1vw; }.convite-loja a { color:var(--amarelo); font-size:clamp(20px,1.35vw,28px); line-height:1.2; overflow-wrap:break-word; }
+/* Imagens e cartazes configurados na área de gestão. */
+.clube-cartaz { display:grid; grid-template-columns:minmax(0,1fr) clamp(270px,23vw,440px); gap:2vw; min-height:0; }
+.clube-cartaz.sem-link,.clube-bar.sem-imagem { grid-template-columns:1fr; }
+.imagem-cartaz { min-height:0; background:#fff; border-radius:.6vw; padding:1vh 1vw; display:flex; align-items:center; justify-content:center; }
+.imagem-cartaz img { width:100%; height:100%; object-fit:contain; }
+.clube-cartaz .painel-destaque { padding:2vh 1.4vw; }.clube-cartaz .contacto-qr { flex-direction:column; text-align:center; }
+.imagem-apoio { flex:1; min-height:60px; overflow:hidden; background:#fff; border-radius:6px; padding:.7vh .5vw; }
+.imagem-apoio img { display:block; width:100%; height:100%; object-fit:contain; }
+.painel-destaque.com-imagem { gap:1vh; }.painel-destaque.com-imagem .contacto-qr { flex-shrink:0; }
+.foto-bar.com-contacto { flex-direction:column; gap:1vh; }.foto-bar.com-contacto>img { flex:1; min-height:0; }.foto-bar .contacto-qr { flex-shrink:0; }.foto-bar a { color:var(--amarelo); }
+.painel-loja.sem-imagem { display:flex; align-items:stretch; }.painel-loja.sem-imagem .convite-loja { width:100%; }
+.foto-bar .qr-cartao img { width:clamp(144px,11vw,216px); height:clamp(144px,11vw,216px); }
+.foto-bar .contacto-qr a { font-size:clamp(20px,1.3vw,27px); line-height:1.2; }
