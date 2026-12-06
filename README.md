@@ -34,10 +34,18 @@ Abrir `http://<ip-do-pc>:3000` no browser da smart TV (ou num mini-PC/Raspberry 
 
 Com `npm start` ativo, abrir **http://localhost:3000/gestao/** neste Mac.
 
+- O cabeçalho com título e ações e o menu ficam fixos, separados da área central que percorre o conteúdo.
+- Em **Geral**, consultar o número de ecrãs e a duração estimada da volta, percorrer a sequência com os patrocinadores intercalados, filtrar páginas ativas/ocultas e reordenar por arrasto ou setas. É possível escolher os ecrãs e a duração, controlar a frequência dos patrocinadores e os logótipos do rodapé. A disponibilidade dos jogos e a visibilidade definida no editor de cada página continuam a aplicar-se. A programação é guardada em `public/carrossel.json`.
+- Em **Patrocinadores**, pesquisar na lista e editar o apoio num painel ao lado (no telemóvel, abrir o editor e voltar à lista). É possível adicionar apoios, cancelar uma adição, repor as alterações do apoio selecionado, editar nomes e links, carregar imagens, ordenar a rotação e ocultar patrocinadores. Os links geram QR codes automaticamente. Os dados ficam em `public/patrocinadores.json`; imagens novas usam a biblioteca de uploads.
+- O editor de **Horários de treino** começa pelo mapa semanal a toda a largura; no telemóvel, cada escalão tem um cartão com campos por dia. Apresentação, imagem e ligações ficam abaixo do mapa.
 - Editar textos, preços, produtos, escalões e horários de bar, loja, treinos e inscrições. É possível adicionar, remover e ordenar linhas, incluir fins de semana e ocultar páginas do carrossel.
 - Carregar imagens JPG, PNG ou WEBP até 8 MB, ou reutilizar a biblioteca. Cada página aceita uma imagem de apoio ou um cartaz em destaque. Os ficheiros são validados, ajustados ao ecrã e guardados em `public/img/uploads/`.
 - Usar **Pré-visualizar** para ver a página com os dados por guardar. Esta operação não altera os conteúdos.
 - Usar **Guardar alterações** para atualizar `public/conteudos.json` e os QR codes. As janelas do ecrã abertas no mesmo endereço recebem a alteração imediatamente; outros ecrãs recolhem a configuração de cinco em cinco minutos.
+- Em **Classificações**, selecionar qualquer um dos dez escalões, corrigir equipa, posição, pontos, vitórias, empates, derrotas e golos. Jogos e diferença de golos são calculados; os pontos e a posição são controlados separadamente para permitir penalizações e critérios oficiais de desempate.
+- O zerozero continua como base: apenas os campos corrigidos ficam fixos. **Repor** recupera os valores atuais da fonte por equipa ou escalão. **Recolher do zerozero** atualiza só o escalão escolhido, preservando as correções.
+- Controlar a visibilidade e a duração de cada classificação. Para mudar o link da competição, repor as correções, guardar e recolher a nova fonte antes de editar a tabela.
+- As correções ficam em `classificacoes.json`, separadas dos dados recolhidos em `data/cache.json`. **Guardar alterações** guarda a secção ativa; alterações pendentes noutras secções mantêm-se até serem guardadas ou descartadas. A pré-visualização das classificações não grava dados e a gravação atualiza os ecrãs locais abertos.
 - A gestão guarda uma cópia anterior em `data/gestao/historico/` e recusa substituir alterações feitas entretanto noutra janela.
 
 Guardar na gestão não cria commits nem publica na internet. A publicação continua dependente de guardar as alterações num commit autorizado; a proteção do publicador suspende envios quando existem alterações locais pendentes.

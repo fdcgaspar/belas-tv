@@ -4,7 +4,7 @@ const UA = 'Mozilla/5.0 (compatible; belas-tv/1.0; ecra do cafe do CD Belas)';
 const txt = (el) => el.text().replace(/\s+/g, ' ').trim();
 
 async function fetchHtml(url) {
-  const res = await fetch(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'pt-PT' } });
+  const res = await fetch(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'pt-PT' }, signal:AbortSignal.timeout(20000) });
   if (!res.ok) throw new Error(`${url} -> HTTP ${res.status}`);
   return res.text();
 }

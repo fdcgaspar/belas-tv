@@ -3,10 +3,12 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gestão · Belas TV</title><link rel="stylesheet" href="/gestao/style.css"></head>
 <body>
 <header class="barra"><a class="marca" href="/gestao/"><img src="/img/logo.png" alt="CD Belas"><span>BELAS TV<small>Gestão de conteúdos</small></span></a><span class="local">Neste Mac</span><a class="abrir" href="/" target="_blank" rel="noopener">Abrir ecrã ↗</a></header>
-<div class="estrutura"><aside class="lateral"><p class="legenda">PÁGINAS DO CLUBE</p><nav aria-label="Páginas para editar" id="paginas"></nav><div class="ajuda"><strong>Do editor para a TV</strong><p>Edita, pré-visualiza e guarda. O ecrã deste Mac recebe as alterações.</p><p>A publicação na internet continua a ser feita separadamente.</p></div></aside>
+<div class="estrutura"><aside class="lateral"><p class="legenda">GESTÃO DO ECRÃ</p><nav aria-label="Páginas para editar" id="paginas"></nav><div class="ajuda"><strong>Do editor para a TV</strong><p>Edita, pré-visualiza e guarda. O ecrã deste Mac recebe as alterações.</p><p>A publicação na internet continua a ser feita separadamente.</p></div></aside>
 <main><div class="cabecalho"><div><p class="sobretitulo">CONTEÚDOS DO CARROSSEL</p><h1 id="nome-pagina">A carregar…</h1><p id="descricao-pagina"></p></div><div class="acoes"><button id="descartar" class="secundario" disabled>Descartar alterações</button><button id="prever" class="secundario" disabled>Pré-visualizar</button><button id="guardar" class="principal" disabled>Guardar alterações</button></div></div>
-<div id="mensagem" role="status" aria-live="polite"></div><form id="editor" novalidate><p class="a-carregar">A carregar conteúdos…</p></form><div class="rodape-editor"><span id="estado">A ligar ao ecrã local…</span><span>As alterações são guardadas neste Mac.</span></div></main></div>
+<div class="conteudo-central" id="conteudo-central"><div id="mensagem" role="status" aria-live="polite"></div><form id="editor" novalidate><p class="a-carregar">A carregar conteúdos…</p></form><div class="rodape-editor"><span id="estado">A ligar ao ecrã local…</span><span>As alterações são guardadas neste Mac.</span></div></div></main></div>
 <dialog id="modal-preview"><div class="modal-cabecalho"><div><strong>Pré-visualização do ecrã</strong><span>As alterações ainda não foram guardadas.</span></div><button id="fechar-preview" class="secundario">Fechar</button></div><div id="preview-area"><iframe id="preview" title="Pré-visualização da página na TV" src="about:blank"></iframe></div></dialog>
 <dialog id="modal-biblioteca"><div class="modal-cabecalho"><h2>Biblioteca de imagens</h2><button id="fechar-biblioteca" class="secundario">Fechar</button></div><div id="imagens-biblioteca"></div></dialog>
+<script src="/gestao/classificacoes.js"></script>
+<script src="/gestao/carrossel.js"></script>
 <script src="/gestao/app.js"></script>
 </body></html>

@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { recolher, montarPayload, readJson } = require('../lib/dados');
+const {fontePura}=require('../lib/classificacoes');
 
 async function anteriores() {
   const root = path.join(__dirname, '..');
@@ -15,12 +16,12 @@ async function anteriores() {
   for (const e of locais) {
     if (!mapa.has(e.nome) || (e.atualizadoEm || '') > (mapa.get(e.nome).atualizadoEm || '')) mapa.set(e.nome, e);
   }
-  if (mapa.size) return [...mapa.values()];
+  if (mapa.size) return [...mapa.values()].map(fontePura);
   const url = process.env.PAGES_URL;
   if (!url) return [];
   try {
     const res = await fetch(`${url.replace(/\/$/, '')}/dados.json`);
-    return res.ok ? (await res.json()).escaloes || [] : [];
+    return res.ok ? ((await res.json()).escaloes || []).map(fontePura) : [];
   } catch {
     return [];
   }

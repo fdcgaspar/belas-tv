@@ -40,7 +40,8 @@ test('conflito de versão não substitui outra edição',async()=>{
  assert.equal(JSON.parse(fs.readFileSync(path.join(root,'public','conteudos.json'))).bar.titulo,'Primeira edição');
 });
 test('duas gravações concorrentes resultam numa gravação e num conflito',async()=>{
- const r=await Promise.all([salvar(estado.conteudos),salvar(estado.conteudos)]);assert.deepEqual(r.map(x=>x.status).sort(),[200,409]);
+ const a=structuredClone(estado.conteudos),b=structuredClone(estado.conteudos);a.bar.titulo='Primeira edição';b.bar.titulo='Segunda edição';
+ const r=await Promise.all([salvar(a),salvar(b)]);assert.deepEqual(r.map(x=>x.status).sort(),[200,409]);
 });
 test('rejeita preço negativo e preserva o ficheiro original',async()=>{
  const c=structuredClone(estado.conteudos);c.bar.itens[0].preco=-1;assert.equal((await salvar(c)).status,400);
@@ -81,4 +82,24 @@ test('rejeita texto e SVG apresentados como imagens',async()=>{
  for(const texto of ['isto não é uma imagem','<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>']){
   const res=await pedido('imagens',{nome:'foto.png',dados:Buffer.from(texto).toString('base64')},{},'POST');assert.equal(res.status,400);
  }
+});
+test('guarda ordem, visibilidade e duração do carrossel com conflito e backup',async()=>{
+ const inicial=await(await fetch(base+'carrossel')).json();const valor={paginas:[{id:'clube-loja',visivel:true,duracao:24},{id:'agenda-0',visivel:false,duracao:20}],patrocinadoresAtivos:true,faixaPatrocinadores:false,intervaloPatrocinadores:2};
+ const res=await pedido('carrossel',{versao:inicial.versao,valor});assert.equal(res.status,200);assert.deepEqual((await res.json()).valor,valor);
+ assert.equal((await pedido('carrossel',{versao:inicial.versao,valor})).status,409);
+ assert.ok(fs.readdirSync(path.join(root,'data','gestao','historico')).some(n=>n.startsWith('carrossel-')));
+});
+test('rejeita páginas repetidas e durações vazias sem gravar o carrossel',async()=>{
+ const r=await(await fetch(base+'carrossel')).json();for(const paginas of [[{id:'agenda-0',visivel:true,duracao:null}],[{id:'agenda-0',visivel:true,duracao:20},{id:'agenda-0',visivel:false,duracao:20}]])assert.equal((await pedido('carrossel',{versao:r.versao,valor:{...r.valor,paginas}})).status,400);
+ assert.equal(fs.existsSync(path.join(root,'public','carrossel.json')),false);
+});
+test('pré-visualiza patrocinador sem escrita e guarda imagem, ordem e QR',async()=>{
+ const r=await(await fetch(base+'patrocinadores')).json();const imagem='img/clube/'+fs.readdirSync(path.join(root,'public','img','clube')).find(f=>/\.(jpg|png|webp)$/i.test(f));
+ const valor={'novo.webp':{nome:'Apoio novo',ficheiro:imagem,visivel:true,duracao:12,link:'https://example.com/apoio'}};
+ const pre=await pedido('patrocinadores/previsualizar',{valor},{},'POST');assert.equal(pre.status,200);assert.match((await pre.json()).qrcodes['https://example.com/apoio'],/^data:image/);assert.equal(fs.readFileSync(path.join(root,'public','patrocinadores.json'),'utf8'),fs.readFileSync(path.join(__dirname,'..','public','patrocinadores.json'),'utf8'));
+ assert.equal((await pedido('patrocinadores',{versao:r.versao,valor})).status,200);const saved=await(await fetch(base+'patrocinadores')).json();assert.equal(saved.valor['novo.webp'].ordem,0);assert.ok(JSON.parse(fs.readFileSync(path.join(root,'public','qrcodes.json')))['https://example.com/apoio']);
+ assert.equal((await pedido('patrocinadores',{versao:r.versao,valor})).status,409);
+});
+test('rejeita links executáveis e imagens fora da biblioteca de patrocinadores',async()=>{
+ const r=await(await fetch(base+'patrocinadores')).json();for(const p of [{nome:'Apoio',ficheiro:'../../package.json',visivel:true,duracao:8},{nome:'Apoio',ficheiro:'img/clube/inexistente.jpg',visivel:true,duracao:8,link:'javascript:alert(1)'}])assert.equal((await pedido('patrocinadores',{versao:r.versao,valor:{'apoio.webp':p}})).status,400);
 });
