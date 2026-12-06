@@ -1,0 +1,182 @@
+{
+  "amazing-deal.png": {
+    "nome": "Amazing deal",
+    "ficheiro": "originais/amazing-deal.PNG",
+    "link": "https://www.facebook.com/Amazing-Deal-Lda-105776134567559",
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/amazing-deal.PNG"
+  },
+  "cmsintra.jpg": {
+    "nome": "Câmara Municipal de Sintra",
+    "ficheiro": "originais/cmsintra.JPEG",
+    "link": "https://cm-sintra.pt/",
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/cmsintra.JPEG"
+  },
+  "churrasqueira-central-de-belas.jpg": {
+    "nome": "Churrasqueira Central de Belas",
+    "ficheiro": "originais/churrasqueira-central-de-belas.JPEG",
+    "link": "https://www.facebook.com/p/Churrasqueira-Central-De-Bellas-100048194482826/",
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/churrasqueira-central-de-belas.JPEG"
+  },
+  "delicia-do-mirante.png": {
+    "nome": "Delicia do Mirante",
+    "ficheiro": "originais/delicia-do-mirante.PNG",
+    "link": "https://www.facebook.com/DeliciaDoMirante/?locale=pt_PT",
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/delicia-do-mirante.PNG"
+  },
+  "euro-gas.jpg": {
+    "nome": "Euro Gás",
+    "ficheiro": "originais/euro-gas.JPEG",
+    "link": null,
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/euro-gas.JPEG"
+  },
+  "euroleva_UKC9CBN.jpg": {
+    "nome": "Euroleva",
+    "ficheiro": "originais/euroleva_UKC9CBN.JPEG",
+    "link": "https://euroleva.com/pt/",
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/euroleva_UKC9CBN.JPEG"
+  },
+  "florentino-marques-estores.png": {
+    "nome": "Florentino Marques Estores",
+    "ficheiro": "originais/florentino-marques-estores.PNG",
+    "link": "https://florentinomarques.pt/",
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/florentino-marques-estores.PNG"
+  },
+  "futuro-em-movimento.jpg": {
+    "nome": "Futuro em Movimento",
+    "ficheiro": "originais/futuro-em-movimento.JPEG",
+    "link": "https://futuroemmovimento.pt/",
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/futuro-em-movimento.JPEG"
+  },
+  "gil-clima.jpg": {
+    "nome": "Gil Clima",
+    "ficheiro": "originais/gil-clima.JPEG",
+    "link": "https://www.facebook.com/p/GIL-CLIMA-100083097202574/",
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/gil-clima.JPEG"
+  },
+  "glfv_final.png": {
+    "nome": "GLFV",
+    "ficheiro": "originais/glfv_final.PNG",
+    "link": "https://www.glfv.pt/",
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/glfv_final.PNG"
+  },
+  "grafiknow.jpg": {
+    "nome": "Grafiknow",
+    "ficheiro": "originais/grafiknow.png",
+    "link": null,
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/grafiknow.png"
+  },
+  "jorge-ferreira.jpg": {
+    "nome": "Jorge Ferreira",
+    "ficheiro": "originais/jorge-ferreira.JPEG",
+    "link": null,
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/jorge-ferreira.JPEG"
+  },
+  "jose-coleho-augusto.jpg": {
+    "nome": "José Coelho Augusto",
+    "ficheiro": "originais/jose-coleho-augusto.JPEG",
+    "link": null,
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/jose-coleho-augusto.JPEG"
+  },
+  "logo-jp-monteiro.jpg": {
+    "nome": "JP Monteiro Seguros",
+    "ficheiro": "originais/logo-jp-monteiro.PNG",
+    "link": "https://www.facebook.com/ageasseguros.jpmonteiro/?locale=pt_PT",
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/logo-jp-monteiro.PNG"
+  },
+  "jfbelas.jpg": {
+    "nome": "Junta Freguesia Belas",
+    "ficheiro": "originais/jfbelas.PNG",
+    "link": "https://www.jf-belas.com/",
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/jfbelas.PNG"
+  },
+  "mm-jardins.jpg": {
+    "nome": "M M Jardins",
+    "ficheiro": "originais/mm-jardins.JPEG",
+    "link": "https://mmjardins.carrd.co/",
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/mm-jardins.JPEG"
+  },
+  "modus.jpg": {
+    "nome": "Modus",
+    "ficheiro": "originais/modus.JPEG",
+    "link": null,
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/modus.JPEG"
+  },
+  "imoslen.jpg": {
+    "nome": "Imoslen",
+    "ficheiro": "originais/imoslen.JPEG",
+    "link": "https://www.imoslen.pt/",
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/imoslen.JPEG"
+  },
+  "pace.jpg": {
+    "nome": "PACE",
+    "ficheiro": "originais/pace.JPEG",
+    "link": "https://www.pace-db.com/",
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/pace.JPEG"
+  },
+  "plasticos-f-matos.jpg": {
+    "nome": "Plásticos F Matos",
+    "ficheiro": "originais/plasticos-f-matos.PNG",
+    "link": "https://plasticosfmatos.pt/",
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/plasticos-f-matos.PNG"
+  },
+  "2606730_logomarca_pro_salute__page-0001.jpg": {
+    "nome": "Pro Salute",
+    "ficheiro": "originais/2606730_logomarca_pro_salute__page-0001.JPEG",
+    "link": "https://www.instagram.com/pro_salute_/",
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/2606730_logomarca_pro_salute__page-0001.JPEG"
+  },
+  "profix.jpg": {
+    "nome": "Profix",
+    "ficheiro": "originais/profix.JPEG",
+    "link": "https://profix.pt/",
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/profix.JPEG"
+  },
+  "protege.jpg": {
+    "nome": "Protege",
+    "ficheiro": "originais/protege.JPEG",
+    "link": "https://protege.pt/",
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/protege.JPEG"
+  },
+  "prumoperante.png": {
+    "nome": "Prumoperante",
+    "ficheiro": "originais/prumoperante.PNG",
+    "link": "https://www.prumoperante.pt/",
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/prumoperante.PNG"
+  },
+  "r25motors.jpg": {
+    "nome": "R25Motors",
+    "ficheiro": "originais/r25motors.JPEG",
+    "link": "https://www.facebook.com/p/R25motors-61570136430830/",
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/r25motors.JPEG"
+  },
+  "raspycola.jpg": {
+    "nome": "RaspyCola",
+    "ficheiro": "originais/raspycola.png",
+    "link": null,
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/raspycola.png"
+  },
+  "supreme-ideas-logo-12abr2023.jpg": {
+    "nome": "Supreme Ideas",
+    "ficheiro": "originais/supreme-ideas-logo-12abr2023.PNG",
+    "link": null,
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/supreme-ideas-logo-12abr2023.PNG"
+  },
+  "ti-gusto.jpg": {
+    "nome": "Ti Gusto",
+    "ficheiro": "originais/ti-gusto.JPEG",
+    "link": "https://www.facebook.com/TIGUSTO18/?locale=pt_PT",
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/ti-gusto.JPEG"
+  },
+  "v-aguatech.jpg": {
+    "nome": "V-AGUATECH",
+    "ficheiro": "originais/v-aguatech.PNG",
+    "link": "https://v-aguatech.com/",
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/v-aguatech.PNG"
+  },
+  "ve-imoveis.jpg": {
+    "nome": "VE Imóveis",
+    "ficheiro": "originais/ve-imoveis.JPEG",
+    "link": "https://www.ve-imoveis.pt/",
+    "origem": "https://sportizzy.s3.amazonaws.com/cdbelas/sponsors/ve-imoveis.JPEG"
+  }
+}

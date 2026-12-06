@@ -7,14 +7,16 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <img class="logo" src="img/logo.png" alt="">
-  <div class="brand">CD BELAS</div>
-  <div id="titulo"></div>
-  <div id="relogio"></div>
+<header class="topo">
+  <div class="identidade"><img src="img/logo.png" alt="Emblema do CD Belas"><strong>CD BELAS</strong></div>
+  <div class="ticker" aria-label="Informações do clube"><div id="ticker-conteudo"><strong>Clube Desportivo de Belas</strong></div></div>
 </header>
-<main id="slide"></main>
-<footer><div id="aviso"></div></footer>
+<main>
+  <div class="cabecalho-slide"><div class="titulos"><h1 id="titulo">A carregar dados…</h1><p id="competicao"></p></div><div class="estado-carrossel"><span id="indicadores"></span><div id="progresso" aria-hidden="true"></div></div></div>
+  <section id="slide" aria-label="Ecrã do carrossel"></section>
+  <div id="estado-dados" role="status">A carregar dados…</div>
+</main>
+<footer class="rodape"><div class="rotulo-patrocinadores">PATROCINADORES</div><div id="faixa-patrocinadores"></div></footer>
 <script src="app.js"></script>
 <script src="controls.js"></script>
 </body>
