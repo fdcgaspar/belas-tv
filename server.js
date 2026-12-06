@@ -2,6 +2,7 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 const { recolher, montarPayload, lerConfig, readJson } = require('./lib/dados');
+const { criarGestao } = require('./lib/gestao');
 
 const ROOT = __dirname;
 const CACHE = path.join(ROOT, 'data', 'cache.json');
@@ -17,6 +18,7 @@ async function atualizar() {
 }
 
 const app = express();
+app.use('/gestao', criarGestao());
 // mesmo formato do dados.json publicado no GitHub Pages
 app.get('/dados.json', (_req, res) => res.json(montarPayload(estado.escaloes, estado.atualizadoEm)));
 app.use(express.static(path.join(ROOT, 'public')));

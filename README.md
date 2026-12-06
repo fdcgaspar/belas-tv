@@ -20,13 +20,31 @@ Abrir `http://<ip-do-pc>:3000` no browser da smart TV (ou num mini-PC/Raspberry 
 
 ## Interface e navegação
 
-- Resultados e agenda mostram até seis jogos por página. Escalões sem informação aparecem num aviso separado; a falta de resultados não é apresentada como ausência de jogos.
-- Cada classificação aparece uma vez por volta. Entra um patrocinador em destaque após três ecrãs desportivos; os patrocinadores seguintes entram na próxima volta. Com os dados atuais, o ciclo tem 19 ecrãs e dura 3 min 49 s.
+- Os resultados mostram até seis jogos por página. A agenda apresenta o próximo jogo de cada escalão num único card em lista, ordenado por data, com indicação de casa/fora. A falta de dados não é apresentada como ausência de jogos.
+- Cada classificação aparece uma vez por volta. As secções do clube ficam intercaladas entre classificações; entra um patrocinador em destaque após três ecrãs de conteúdo. Os patrocinadores seguintes entram na próxima volta. A duração adapta-se aos dados disponíveis.
 - O topo e os logótipos do rodapé mudam apenas na transição de ecrã. Nas classificações, o topo acompanha o mesmo escalão.
 - Anterior/Seguinte e o seletor de ecrã deixam o carrossel pausado. Retomar conserva o tempo restante. Atalhos: setas esquerda/direita e Espaço, quando o foco não está num controlo.
 - A preferência de movimento reduzido abre o carrossel pausado. Os botões mantêm uma área própria, fora dos logótipos.
 - A data de recolha é apresentada no ecrã. Dados atrasados e falhas de ligação são identificados; a última resposta válida fica guardada neste browser e há nova tentativa automática após 30 segundos quando a rede falha.
 - `public/patrocinadores.json` guarda os nomes, originais e ligações publicados pelo clube. Os ficheiros em `public/img/patrocinadores/originais/` preservam as versões de maior resolução. A ampliação está limitada a 1,25 vezes a resolução nativa; não são inventados contactos ou descrições.
+- `public/conteudos.json` configura bar, inscrições, mapa de treinos e loja. Os preços do bar e a campanha de inscrições vêm do vídeo fornecido; os horários gerais vêm da página 9 do manual oficial de 2026/27, por escolha do utilizador. Os preços e a imagem da loja vêm do catálogo oficial. As fontes ficam identificadas no JSON.
+- Todos os links apresentados nos ecrãs têm QR code local. Ao alterar um campo `link` em `conteudos.json` ou `patrocinadores.json`, executar `npm run gerar-qrcodes`. O gerador atualiza `public/qrcodes.json` e os SVG em `public/img/qrcodes/`; o script de publicação também executa este passo. Os QR incluem margem branca e foram testados por descodificação no browser.
+
+## Área de gestão local
+
+Com `npm start` ativo, abrir **http://localhost:3000/gestao/** neste Mac.
+
+- Editar textos, preços, produtos, escalões e horários de bar, loja, treinos e inscrições. É possível adicionar, remover e ordenar linhas, incluir fins de semana e ocultar páginas do carrossel.
+- Carregar imagens JPG, PNG ou WEBP até 8 MB, ou reutilizar a biblioteca. Cada página aceita uma imagem de apoio ou um cartaz em destaque. Os ficheiros são validados, ajustados ao ecrã e guardados em `public/img/uploads/`.
+- Usar **Pré-visualizar** para ver a página com os dados por guardar. Esta operação não altera os conteúdos.
+- Usar **Guardar alterações** para atualizar `public/conteudos.json` e os QR codes. As janelas do ecrã abertas no mesmo endereço recebem a alteração imediatamente; outros ecrãs recolhem a configuração de cinco em cinco minutos.
+- A gestão guarda uma cópia anterior em `data/gestao/historico/` e recusa substituir alterações feitas entretanto noutra janela.
+
+Guardar na gestão não cria commits nem publica na internet. A publicação continua dependente de guardar as alterações num commit autorizado; a proteção do publicador suspende envios quando existem alterações locais pendentes.
+
+Os ficheiros da gestão estão em `admin/`, fora da pasta publicada. A página e a API aceitam apenas acessos locais por `localhost`, `127.0.0.1` ou `::1`; a gestão não é disponibilizada no GitHub Pages nem aos dispositivos da rede local.
+
+Validação da API de gestão: `npm test`. Os testes usam diretórios temporários e não alteram os conteúdos reais.
 
 ## API do zerozero (implementada, não usada)
 

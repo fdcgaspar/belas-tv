@@ -24,11 +24,12 @@ catch (err) {
 }
 let temp;
 try {
-  const pendentes = executar('git', ['status', '--porcelain', '--untracked-files=normal', '--', 'public', 'config.json', 'avisos.json', 'lib', 'sources', 'scripts', '.github', 'package.json', 'package-lock.json']).trim();
+  const pendentes = executar('git', ['status', '--porcelain', '--untracked-files=normal', '--', 'public', 'admin', 'server.js', 'config.json', 'avisos.json', 'lib', 'sources', 'scripts', '.github', 'package.json', 'package-lock.json']).trim();
   if (pendentes) throw new Error('Publicação suspensa: existem alterações locais por guardar num commit autorizado.');
   const remote = executar('git', ['remote', 'get-url', 'origin']).trim();
   const nome = identidade('user.name', '%an');
   const email = identidade('user.email', '%ae');
+  console.log(executar(process.execPath, [path.join(__dirname, 'gerar-qrcodes.js')]));
   console.log(executar(process.execPath, [path.join(__dirname, 'gerar-dados.js')]));
   temp = fs.mkdtempSync(path.join(os.tmpdir(), 'belas-tv-publicar-'));
   executar('git', ['init', '-b', 'gh-pages'], temp);
