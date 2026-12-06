@@ -1,9 +1,14 @@
 {
   "bar": {
-    "titulo": "Bar do clube",
+    "titulo": "Bar do Clube",
     "subtitulo": "Menus sem bebida",
     "fonte": "WhatsApp Video 2026-12-05 at 23.35.12.mp4 · 00:55",
+    "imagemAlt": "",
+    "visivel": true,
+    "duracao": 15,
+    "modoImagem": "apoio",
     "imagem": "img/clube/bar-lanches.jpg",
+    "link": "",
     "itens": [
       {
         "nome": "Bifana no pão",
@@ -17,7 +22,8 @@
       },
       {
         "nome": "Hambúrguer simples",
-        "preco": 3.5
+        "preco": 3.5,
+        "detalhe": ""
       },
       {
         "nome": "Hambúrguer",
@@ -25,8 +31,133 @@
         "detalhe": "Queijo, bacon e ovo"
       },
       {
-        "nome": "Couratos no pão",
-        "preco": 3
+        "nome": "Coratos no pão",
+        "preco": 3,
+        "detalhe": ""
+      }
+    ]
+  },
+  "loja": {
+    "titulo": "Loja oficial do CD Belas",
+    "subtitulo": "Treino e passeio · 2026/2027",
+    "fonte": "https://cdbelas.emjogo.pt/pt/loja/flyer-precos-loja-online-20262027/",
+    "imagemAlt": "",
+    "visivel": true,
+    "duracao": 18,
+    "modoImagem": "apoio",
+    "imagem": "img/clube/loja-treino.png",
+    "link": "https://www.uin-sports.pt/lojaonline/clubes/ps-clube-desp-belas",
+    "itens": [
+      {
+        "nome": "Polo atletas",
+        "preco": 22,
+        "detalhe": ""
+      },
+      {
+        "nome": "Bermuda oficial",
+        "preco": 19,
+        "detalhe": ""
+      },
+      {
+        "nome": "Casaco fato de treino",
+        "preco": 30,
+        "detalhe": ""
+      },
+      {
+        "nome": "Calça fato de treino",
+        "preco": 25,
+        "detalhe": ""
+      },
+      {
+        "nome": "Sweat algodão cinza/preto",
+        "preco": 43,
+        "detalhe": ""
+      },
+      {
+        "nome": "Hoodie preto/rosa",
+        "preco": 30,
+        "detalhe": ""
+      },
+      {
+        "nome": "Impermeável",
+        "preco": 50,
+        "detalhe": ""
+      }
+    ]
+  },
+  "treinos": {
+    "titulo": "Mapa de treinos",
+    "subtitulo": "Quadro geral · Época 2026/2027",
+    "fonte": "https://sportizzy.s3.amazonaws.com/cdbelas/media/pdf/manual_acolhimento_boas_praticas_cdbelas_2026_2027.pdf · página 9",
+    "nota": "O quadro em vigor é afixado na secretaria e atualizado nos canais oficiais do clube.",
+    "imagemAlt": "",
+    "visivel": true,
+    "duracao": 20,
+    "modoImagem": "apoio",
+    "imagem": "",
+    "link": "https://sportizzy.s3.amazonaws.com/cdbelas/media/pdf/manual_acolhimento_boas_praticas_cdbelas_2026_2027.pdf",
+    "dias": [
+      "2.ª feira",
+      "3.ª feira",
+      "4.ª feira",
+      "5.ª feira",
+      "6.ª feira"
+    ],
+    "grupos": [
+      {
+        "escalao": "Futebol lúdico",
+        "detalhe": "Escalões de base",
+        "horarios": [
+          "18h30–19h30",
+          "18h30–19h30",
+          "18h30–19h30",
+          "18h30–19h30",
+          ""
+        ]
+      },
+      {
+        "escalao": "Infantis",
+        "detalhe": "",
+        "horarios": [
+          "18h30–19h30",
+          "18h30–19h30",
+          "",
+          "18h30–19h30",
+          ""
+        ]
+      },
+      {
+        "escalao": "Iniciados",
+        "detalhe": "",
+        "horarios": [
+          "19h30–21h00",
+          "",
+          "19h30–21h00",
+          "",
+          "19h30–21h00"
+        ]
+      },
+      {
+        "escalao": "Juvenis",
+        "detalhe": "",
+        "horarios": [
+          "",
+          "19h30–21h00",
+          "",
+          "19h30–21h00",
+          "19h30–21h00"
+        ]
+      },
+      {
+        "escalao": "Juniores",
+        "detalhe": "",
+        "horarios": [
+          "21h00–22h30",
+          "21h00–22h30",
+          "",
+          "21h00–22h30",
+          ""
+        ]
       }
     ]
   },
@@ -37,8 +168,13 @@
     "chamada": "Junta-te a nós!",
     "campanha": "Traz um amigo e tem uma mensalidade grátis!",
     "condicoes": "Limitado a uma mensalidade por atleta. Inscrições na secretaria do clube.",
-    "link": "https://cdbelas.emjogo.pt/pt/contactos",
     "contacto": "211 379 747",
+    "imagemAlt": "",
+    "visivel": true,
+    "duracao": 18,
+    "modoImagem": "apoio",
+    "imagem": "",
+    "link": "https://cdbelas.emjogo.pt/pt/contactos",
     "grupos": [
       {
         "escalao": "Petizes",
@@ -59,110 +195,6 @@
       {
         "escalao": "Infantis B",
         "nascimento": "2015"
-      }
-    ]
-  },
-  "treinos": {
-    "titulo": "Mapa de treinos",
-    "subtitulo": "Quadro geral · Época 2026/2027",
-    "fonte": "https://sportizzy.s3.amazonaws.com/cdbelas/media/pdf/manual_acolhimento_boas_praticas_cdbelas_2026_2027.pdf · página 9",
-    "link": "https://sportizzy.s3.amazonaws.com/cdbelas/media/pdf/manual_acolhimento_boas_praticas_cdbelas_2026_2027.pdf",
-    "dias": [
-      "2.ª feira",
-      "3.ª feira",
-      "4.ª feira",
-      "5.ª feira",
-      "6.ª feira"
-    ],
-    "nota": "O quadro em vigor é afixado na secretaria e atualizado nos canais oficiais do clube.",
-    "grupos": [
-      {
-        "escalao": "Futebol lúdico",
-        "detalhe": "Escalões de base",
-        "horarios": [
-          "18h30–19h30",
-          "18h30–19h30",
-          "18h30–19h30",
-          "18h30–19h30",
-          ""
-        ]
-      },
-      {
-        "escalao": "Infantis",
-        "horarios": [
-          "18h30–19h30",
-          "18h30–19h30",
-          "",
-          "18h30–19h30",
-          ""
-        ]
-      },
-      {
-        "escalao": "Iniciados",
-        "horarios": [
-          "19h30–21h00",
-          "",
-          "19h30–21h00",
-          "",
-          "19h30–21h00"
-        ]
-      },
-      {
-        "escalao": "Juvenis",
-        "horarios": [
-          "",
-          "19h30–21h00",
-          "",
-          "19h30–21h00",
-          "19h30–21h00"
-        ]
-      },
-      {
-        "escalao": "Juniores",
-        "horarios": [
-          "21h00–22h30",
-          "21h00–22h30",
-          "",
-          "21h00–22h30",
-          ""
-        ]
-      }
-    ]
-  },
-  "loja": {
-    "titulo": "Loja oficial do CD Belas",
-    "subtitulo": "Treino e passeio · 2026/2027",
-    "fonte": "https://cdbelas.emjogo.pt/pt/loja/flyer-precos-loja-online-20262027/",
-    "imagem": "img/clube/loja-treino.png",
-    "link": "https://www.uin-sports.pt/lojaonline/clubes/ps-clube-desp-belas",
-    "itens": [
-      {
-        "nome": "Polo atletas",
-        "preco": 22
-      },
-      {
-        "nome": "Bermuda oficial",
-        "preco": 19
-      },
-      {
-        "nome": "Casaco fato de treino",
-        "preco": 30
-      },
-      {
-        "nome": "Calça fato de treino",
-        "preco": 25
-      },
-      {
-        "nome": "Sweat algodão cinza/preto",
-        "preco": 43
-      },
-      {
-        "nome": "Hoodie preto/rosa",
-        "preco": 30
-      },
-      {
-        "nome": "Impermeável",
-        "preco": 50
       }
     ]
   }

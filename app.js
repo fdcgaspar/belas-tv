@@ -7,7 +7,12 @@ let slides = [], atual = 0, volta = 0, patrocinadorOffset = 0, faixaIdx = 0, men
 let timer, repeticao, prazo = 0, restante = 0, carregado = false, falhaRede = false;
 let pausado = movimentoReduzido.matches;
 let metadadosPatrocinadores = {};
-let conteudosClube = {}, qrcodes = {};
+let conteudosClube = {}, qrcodes = {}, planoCarrossel = {};
+let listaPatrocinadoresBase=[];
+function patrocinadoresVisiveis(){
+ const lista=[...new Set([...listaPatrocinadoresBase,...Object.keys(metadadosPatrocinadores)])];
+ return lista.filter(f=>metadadosPatrocinadores[f]?.visivel!==false).sort((a,b)=>(metadadosPatrocinadores[a]?.ordem??lista.indexOf(a))-(metadadosPatrocinadores[b]?.ordem??lista.indexOf(b)));
+}
 const nomesPatrocinadores = {
   'cmsintra.jpg':'Câmara Municipal de Sintra', 'jfbelas.jpg':'Junta de Freguesia de Belas',
   '2606730_logomarca_pro_salute__page-0001.jpg':'Pro Salute', 'glfv_final.png':'GLFV',
@@ -28,7 +33,7 @@ function nomePatrocinador(f) {
 }
 function imagemPatrocinador(f) {
   const ficheiro = (metadadosPatrocinadores[f]?.ficheiro || f).split('/').map(encodeURIComponent).join('/');
-  return `<img class="imagem-patrocinador" src="img/patrocinadores/${ficheiro}" alt="${esc(nomePatrocinador(f))}">`;
+  return `<img class="imagem-patrocinador" src="${ficheiro.startsWith('img/')?ficheiro:'img/patrocinadores/'+ficheiro}" alt="${esc(nomePatrocinador(f))}">`;
 }
 function ligacaoComQr(link, rotulo) {
   try {
@@ -113,7 +118,7 @@ function agendaLista() {
 }
 function classificacao(e) {
   if (!e.classificacao.length) return '<div class="cartao-classificacao"><div class="vazio">Classificação ainda indisponível nos dados recolhidos.</div></div>';
-  return `<div class="cartao-classificacao"><table><caption class="sr-only">Classificação de ${esc(nomeEscalao(e))}</caption><thead><tr><th scope="col">#</th><th scope="col" class="eq">Equipa</th><th scope="col">J</th><th scope="col">V</th><th scope="col">E</th><th scope="col">D</th><th scope="col">DG</th><th scope="col">PTS</th></tr></thead><tbody>${e.classificacao.map(c=>`<tr class="${eBelas(c.equipa)?'clube':''}"><td>${c.pos}</td><th scope="row" class="eq">${eBelas(c.equipa)?'<img class="mini-emblema" src="img/logo.png" alt="">':''}${esc(c.equipa)}</th><td>${c.j}</td><td>${c.v}</td><td>${c.e}</td><td>${c.d}</td><td>${esc(c.dg)}</td><td class="pontos">${c.pts}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="cartao-classificacao"><table style="--linhas:${e.classificacao.length}"><caption class="sr-only">Classificação de ${esc(nomeEscalao(e))}</caption><thead><tr><th scope="col">#</th><th scope="col" class="eq">Equipa</th><th scope="col">J</th><th scope="col">V</th><th scope="col">E</th><th scope="col">D</th><th scope="col">DG</th><th scope="col">PTS</th></tr></thead><tbody>${e.classificacao.map(c=>`<tr class="${eBelas(c.equipa)?'clube':''}"><td>${c.pos}</td><th scope="row" class="eq">${eBelas(c.equipa)?'<img class="mini-emblema" src="img/logo.png" alt="">':''}${esc(c.equipa)}</th><td>${c.j}</td><td>${c.v}</td><td>${c.e}</td><td>${c.d}</td><td>${esc(c.dg)}</td><td class="pontos">${c.pts}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function destaquePatrocinador(f,slot) {
   let contacto = '';
@@ -124,7 +129,7 @@ function destaquePatrocinador(f,slot) {
       contacto=ligacaoComQr(url.href,rotulo);
     }
   } catch {}
-  return {id:`patrocinador-${slot}`,grupo:'Patrocinadores',titulo:nomePatrocinador(f),subtitulo:'Patrocinador do CD Belas',classe:'patrocinador',duracao:8,
+  return {id:`patrocinador-${slot}`,grupo:'Patrocinadores',titulo:nomePatrocinador(f),subtitulo:'Patrocinador do CD Belas',classe:'patrocinador',duracao:metadadosPatrocinadores[f]?.duracao||8,
     html:`<div class="imagem-destaque">${imagemPatrocinador(f)}</div><div class="painel-destaque"><small>Obrigado pelo apoio</small><h2>${esc(nomePatrocinador(f))}</h2>${contacto||'<p>Patrocinador do Clube Desportivo de Belas</p>'}</div>`};
 }
 function slidesClube() {
@@ -161,22 +166,26 @@ function construirSlides() {
   if(dados.escaloes.length) desporto.push(...slidesJogos(true));
   const clube=slidesClube();let proximoClube=0;
   dados.escaloes.forEach((e,i)=>{
-    desporto.push({id:`classificacao-${i}`,grupo:'Classificações',titulo:`Classificação · ${nomeEscalao(e)}`,subtitulo:competicaoCurta(e),classe:'classificacao',duracao:12,escalao:e,html:classificacao(e)});
+    if(e.classificacaoVisivel===false)return;
+    desporto.push({id:`classificacao-${i}`,grupo:'Classificações',titulo:`Classificação · ${nomeEscalao(e)}`,subtitulo:competicaoCurta(e),classe:'classificacao',duracao:e.classificacaoSegundos||12,escalao:e,html:classificacao(e)});
     if((i+1)%3===0 && clube[proximoClube])desporto.push(clube[proximoClube++]);
   });
   desporto.push(...clube.slice(proximoClube));
+  const configuradas=planoCarrossel.paginas||[],porId=new Map(configuradas.map((p,i)=>[p.id,{...p,ordem:i}]));
+  const ordenadas=desporto.filter(s=>porId.get(s.id)?.visivel!==false).map(s=>({...s,duracao:porId.get(s.id)?.duracao||s.duracao}));
+  ordenadas.sort((a,b)=>(porId.get(a.id)?.ordem??999)-(porId.get(b.id)?.ordem??999));
   const resultado=[];let slot=0;
   const inserir=()=>{
-    if (!dados.patrocinadores.length) return;
+    if (!dados.patrocinadores.length||planoCarrossel.patrocinadoresAtivos===false) return;
     const f=dados.patrocinadores[(patrocinadorOffset+slot)%dados.patrocinadores.length];
     resultado.push(destaquePatrocinador(f,slot++));
   };
-  desporto.forEach((s,i)=>{resultado.push(s);if((i+1)%3===0 || i===desporto.length-1)inserir();});
-  if (!desporto.length) inserir();
+  ordenadas.forEach((s,i)=>{resultado.push(s);if((i+1)%(planoCarrossel.intervaloPatrocinadores||3)===0 || i===ordenadas.length-1)inserir();});
+  if (!ordenadas.length) inserir();
   return resultado;
 }
 function faixaPatrocinadores() {
-  const lista=dados.patrocinadores;
+  const lista=planoCarrossel.faixaPatrocinadores===false?[]:dados.patrocinadores;
   $('faixa-patrocinadores').innerHTML=Array.from({length:Math.min(4,lista.length)},(_,i)=>`<div class="logo-patrocinador">${imagemPatrocinador(lista[(faixaIdx+i)%lista.length])}</div>`).join('');
   faixaIdx=lista.length?(faixaIdx+4)%lista.length:0;
 }
@@ -202,13 +211,18 @@ function atualizarEstadoDados() {
   const data=new Date(escalao?.atualizadoEm || dados.atualizadoEm), valida=Number.isFinite(data.getTime());
   const quando=valida?data.toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'data desconhecida';
   $('estado-dados').textContent=falhaRede?'Sem ligação · a mostrar os últimos dados':!dados.escaloes.length?'Dados desportivos ainda indisponíveis':atrasados?`Atualização atrasada · ${atrasados} ${atrasados===1?'escalão':'escalões'}`:`${escalao?'Escalão recolhido':'Dados recolhidos'} · ${quando}`;
-  $('estado-dados').classList.toggle('atrasado',falhaRede || atrasados>0);
+  if(!falhaRede&&escalao?.classificacaoFontePendente)$('estado-dados').textContent='Fonte alterada · a aguardar dados da nova competição';
+  else if(!falhaRede&&escalao?.classificacaoCorrigida){
+    const editada=new Date(escalao.classificacaoEditadaEm).toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+    $('estado-dados').textContent=`Correções manuais · ${editada} · fonte recolhida ${quando}${atrasados?' · fonte atrasada':''}`;
+  }
+  $('estado-dados').classList.toggle('atrasado',falhaRede || atrasados>0 || !!escalao?.classificacaoFontePendente);
   $('estado-dados').title=dados.escaloes.map(e=>`${nomeEscalao(e)}: ${e.atualizadoEm||'sem data'}`).join('\n');
 }
 function notificar() { document.dispatchEvent(new CustomEvent('carrossel:alterado')); }
 function mostrar() {
   const s=slides[atual];
-  if(!s)return;
+  if(!s){$('slide').className='estado-vazio';$('slide').innerHTML='<div class="vazio">Nenhum ecrã ativo. Ativa páginas na área de gestão.</div>';$('titulo').textContent='Belas TV';$('competicao').textContent='';$('indicadores').textContent='';clearTimeout(timer);faixaPatrocinadores();notificar();return;}
   $('titulo').textContent=s.titulo;
   $('competicao').textContent=s.subtitulo || '';
   const grupo=slides.filter(x=>x.grupo===s.grupo);
@@ -259,26 +273,33 @@ function semDados() {
   $('tentar-novamente').addEventListener('click',()=>carregar());
 }
 async function carregarConteudosClube() {
-  const ficheiros=await Promise.allSettled(['patrocinadores.json','conteudos.json','qrcodes.json'].map(async nome=>{
+  const ficheiros=await Promise.allSettled(['patrocinadores.json','conteudos.json','qrcodes.json','carrossel.json'].map(async nome=>{
     const res=await fetchComTimeout(nome,5000,{cache:'no-store'});if(!res.ok)throw new Error(nome);return res.json();
   }));
   if(ficheiros[0].status==='fulfilled')metadadosPatrocinadores=ficheiros[0].value;
   if(ficheiros[1].status==='fulfilled')conteudosClube=ficheiros[1].value;
   if(ficheiros[2].status==='fulfilled')qrcodes=ficheiros[2].value;
+  if(ficheiros[3].status==='fulfilled')planoCarrossel=ficheiros[3].value;
+  dados.patrocinadores=patrocinadoresVisiveis();
 }
 const emPrevisualizacao=new URLSearchParams(location.search).has('previsualizar');
 let previewPendente=null;
 function aplicarPreview(payload) {
   if(!carregado){previewPendente=payload;return;}
-  definirPausa(true);conteudosClube=payload.conteudos;qrcodes=payload.qrcodes;
-  slides=construirSlides();atual=Math.max(0,slides.findIndex(s=>s.id===`clube-${payload.secao}`));mostrar();
+  definirPausa(true);if(payload.conteudos)conteudosClube=payload.conteudos;if(payload.qrcodes)qrcodes={...qrcodes,...payload.qrcodes};if(payload.dados)dados={...dados,...payload.dados};
+  if(payload.patrocinadores){metadadosPatrocinadores=payload.patrocinadores;dados.patrocinadores=patrocinadoresVisiveis();}
+  if(payload.carrossel)planoCarrossel=payload.carrossel;
+  slides=construirSlides();if(payload.patrocinador)slides.unshift(destaquePatrocinador(payload.patrocinador,'preview'));atual=Math.max(0,slides.findIndex(s=>payload.nomeEscalao?s.escalao?.nome===payload.nomeEscalao:s.id===`clube-${payload.secao}`));mostrar();
 }
 window.addEventListener('message',e=>{
   if(emPrevisualizacao&&e.origin===location.origin&&e.source===window.parent&&e.data?.tipo==='belas-previsualizar')aplicarPreview(e.data);
 });
 async function atualizarConteudosLocais() {
   if(emPrevisualizacao)return;
-  const id=slides[atual]?.id;await carregarConteudosClube();slides=construirSlides();
+  const id=slides[atual]?.id;
+  await Promise.all([carregarConteudosClube(),(async()=>{try{const r=await fetchComTimeout('dados.json',15000,{cache:'no-store'});if(!r.ok)throw new Error();const d=await r.json();if(Array.isArray(d.escaloes)){dados={...dados,...d};listaPatrocinadoresBase=d.patrocinadores||listaPatrocinadoresBase;falhaRede=false;}}catch{falhaRede=true;}})()]);
+  dados.patrocinadores=patrocinadoresVisiveis();
+  slides=construirSlides();
   atual=Math.max(0,slides.findIndex(s=>s.id===id));mostrar();agendar();
 }
 if(!emPrevisualizacao) {
@@ -293,7 +314,7 @@ async function carregar() {
     if(!res.ok)throw new Error('Dados indisponíveis');
     const novos=await res.json();
     if(!Array.isArray(novos.escaloes)||!Array.isArray(novos.patrocinadores)||(!novos.escaloes.length&&!novos.patrocinadores.length))throw new Error('Dados inválidos');
-    dados={...dados,...novos};falhaRede=false;
+    dados={...dados,...novos};listaPatrocinadoresBase=novos.patrocinadores;dados.patrocinadores=patrocinadoresVisiveis();falhaRede=false;
     try{localStorage.setItem('belas-tv-dados',JSON.stringify(dados));}catch{}
   }catch{
     falhaRede=true;
@@ -305,7 +326,7 @@ async function carregar() {
       carregado=true;
       atual=((Number(new URLSearchParams(location.search).get('slide'))||0)%slides.length+slides.length)%slides.length;
       mostrar();agendar();
-    }else semDados();
+    }else if(dados.escaloes.length||Object.keys(conteudosClube).length){carregado=true;mostrar();}else semDados();
   }else{
     // O ecrã pausado permanece estável; a atualização entra na próxima navegação.
     const id=slides[atual]?.id;slides=construirSlides();

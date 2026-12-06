@@ -169,3 +169,4 @@ button:focus-visible,select:focus-visible,a:focus-visible { outline:3px solid #f
 .painel-loja.sem-imagem { display:flex; align-items:stretch; }.painel-loja.sem-imagem .convite-loja { width:100%; }
 .foto-bar .qr-cartao img { width:clamp(144px,11vw,216px); height:clamp(144px,11vw,216px); }
 .foto-bar .contacto-qr a { font-size:clamp(20px,1.3vw,27px); line-height:1.2; }
+.classificacao table { font-size:min(1.8vw,2.4vh,calc(48vh / var(--linhas,16))); }
